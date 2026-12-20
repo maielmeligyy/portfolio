@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mai Elmeligy — AI Engineering Portfolio</title>
+<meta name="claude:search" content="Interactive AI engineering portfolio by Mai Elmeligy with live demos: a privacy-preserving multi-agent negotiation simulator, a contract quote compiler with traced clauses, and a truth-probe interpretability study with measured results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#07080c;--panel:#0e1119;--panel2:#141a26;--ink:#eef1f7;--mute:#97a1b5;--line:#1f2635;
+--a:#7c5cff;--b:#22d3ee;--c:#f472b6;--ok:#34d399;--grad:linear-gradient(120deg,#7c5cff,#22d3ee 55%,#f472b6)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.display{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
+a{color:var(--b);text-decoration:none}
+a:hover{text-decoration:underline}
+canvas#bg{position:fixed;inset:0;z-index:-1;opacity:.55}
+nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,8,12,.6);border-bottom:1px solid var(--line)}
+nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+nav .logo{font-family:"Space Grotesk";font-weight:700}
+nav .links a{color:var(--mute);margin-left:20px;font-size:.92rem}
+nav .links a:hover{color:var(--ink);text-decoration:none}
+main{max-width:1120px;margin:auto;padding:0 22px}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0 40px}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;color:var(--mute);font-size:1.15rem;margin:20px 0 28px}
+.pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--mute);margin:0 6px 8px 0;background:var(--panel)}
+.btn{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--grad);color:#05060a;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:.95rem}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn:hover{filter:brightness(1.1);text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:36px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.stat b{display:block;font-family:"Space Grotesk";font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{color:var(--mute);font-size:.85rem}
+section.proj{padding:70px 0;border-top:1px solid var(--line)}
+.kicker{font-family:"JetBrains Mono";color:var(--b);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em}
+.proj h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 12px}
+.proj .lead{color:var(--mute);max-width:720px;font-size:1.05rem}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
+.grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+@media (max-width:860px){.grid2{grid-template-columns:1fr}nav .links a{display:none}}
+label{display:block;font-size:.86rem;color:var(--mute);margin:12px 0 4px}
+input[type=range]{width:100%;accent-color:var(--a)}
+input[type=number],select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
+.check{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--mute);font-size:.92rem}
+.out{min-height:180px}
+.k{color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
+.big{font-family:"Space Grotesk";font-size:2.3rem;margin:4px 0 14px}
+.bar{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--grad);transition:width .6s ease}
+.line{font-family:"JetBrains Mono";font-size:.82rem;color:var(--mute);border-left:2px solid var(--line);padding:4px 10px;margin:6px 0;animation:in .35s ease both}
+.line.ok{border-color:var(--ok);color:var(--ok)}
+.line.no{border-color:#f87171;color:#f87171}
+@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--mute);font-weight:600}
+.note{color:var(--mute);font-size:.88rem;margin-top:12px}
+.clause{font-family:"JetBrains Mono";font-size:.82rem;background:var(--panel2);border-radius:10px;padding:10px 12px;margin-top:8px;word-break:break-word}
+.tags{margin-top:16px}
+footer{padding:50px 0 80px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
+.reveal{opacity:0;transform:translateY(18px);transition:all .8s ease}
+.reveal.on{opacity:1;transform:none}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<nav><div class="in"><div class="logo grad">MAI.AI</div>
+<div class="links"><a href="#diplomats">Diplomats</a><a href="#compiler">Compiler</a><a href="#truth">Truth Meter</a><a href="#contact">Contact</a></div></div></nav>
+
+<main>
+<header class="hero">
+  <div class="kicker">AI engineer · research & products</div>
+  <h1>I build AI systems that <span class="grad">show their work.</span></h1>
+  <p>Three projects with real code, tests and measured results. Each one has a live demo you can play with, and the numbers come from the experiments, not from demos.</p>
+  <div><span class="pill">Multi-agent systems</span><span class="pill">Interpretability</span><span class="pill">Program synthesis</span><span class="pill">Evaluation</span><span class="pill">Privacy</span></div>
+  <div style="margin-top:26px"><a class="btn" href="#diplomats">Explore the projects</a> <a class="btn ghost" href="#contact">Get in touch</a></div>
+  <div class="stats">
+    <div class="stat"><b>3</b><span>complete projects</span></div>
+    <div class="stat"><b>27</b><span>automated tests</span></div>
+    <div class="stat"><b>2,000</b><span>trials per benchmark setting</span></div>
+    <div class="stat"><b>0</b><span>utilities revealed by private negotiation</span></div>
+  </div>
+</header>
+
+<!-- AGENT DIPLOMATS -->
+<section class="proj reveal" id="diplomats">
+  <div class="kicker">01 · Multi-agent negotiation</div>
+  <h2>Agent Diplomats</h2>
+  <p class="lead">Personal AI agents agree on a shared plan without revealing private preferences. Agents only exchange accept/reject bits. The simulator below runs the same protocol as the benchmark. Try different group sizes and watch privacy cost welfare.</p>
+  <div class="grid2">
+    <div class="card">
+      <label>Agents: <span id="dA">3</span></label><input type="range" id="agents" min="2" max="6" value="3">
+      <label>Candidate plans: <span id="dP">30</span></label><input type="range" id="plans" min="8" max="60" value="30">
+      <label>Veto rate per agent: <span id="dV">15</span>%</label><input type="range" id="veto" min="0" max="40" value="15">
+      <div class="check"><input type="checkbox" id="seed" checked> <span>Reproducible random seed</span></div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="run">Run negotiation</button><button class="btn ghost" id="batch">Run 500 trials</button></div>
+      <p class="note">Each proposer offers its own favourite remaining plan. Everyone else answers accept or reject against a shrinking threshold. Nobody reveals a utility.</p>
+    </div>
+    <div class="card out" id="dipOut"><div class="k">Result</div><div class="big">—</div><p class="note">Press run to start.</p></div>
+  </div>
+  <div class="card">
+    <div class="k" style="margin-bottom:10px">Benchmark: privacy versus welfare (2,000 trials per setting, from experiments/results.json)</div>
+    <canvas id="dipChart" height="110"></canvas>
+  </div>
+</section>
+
+<!-- CONTRACT COMPILER -->
+<section class="proj reveal" id="compiler">
+  <div class="kicker">02 · Program synthesis for contracts</div>
+  <h2>Contract Compiler</h2>
+  <p class="lead">Clauses become checkable rules. Every quote is traced to the clause that produced it, so a wrong number can't hide. The compiler rejects unknown variables and unsafe expressions before any answer is given. Below is a worked example based on the illustrative tenancy contract in the repository.</p>
+  <div class="grid2">
+    <div class="card">
+      <label>Months remaining on the contract</label><input type="number" id="mr" value="3" min="0" max="24">
+      <label>Monthly rent (£)</label><input type="number" id="rent" value="600" min="0" step="10">
+      <label>Notice given (months)</label><input type="number" id="nm" value="1" min="0" max="12" step="0.5">
+      <div class="check"><input type="checkbox" id="early" checked> <span>Leaving before the end of the contract</span></div>
+      <p class="note">Rules: clause 4.1 charges rent for up to two remaining months. Clause 4.2 adds £150 if notice is under two months. Clause 4.3 is free when notice is two months or more.</p>
+    </div>
+    <div class="card out" id="cOut"></div>
+  </div>
+</section>
+
+<!-- TRUTH METER -->
+<section class="proj reveal" id="truth">
+  <div class="kicker">03 · Interpretability</div>
+  <h2>Truth Meter</h2>
+  <p class="lead">Do open language models store a truth signal internally? Linear probes on hidden states predict whether a statement is true. They are scored on topics the probe never saw in training, against a shuffled-label control and the model's own True/False answer. The chart below is measured on Qwen2.5-0.5B-Instruct.</p>
+  <div class="grid2">
+    <div class="card">
+      <div class="k" style="margin-bottom:10px">Probe accuracy by layer</div>
+      <canvas id="layerChart" height="200"></canvas>
+      <p class="note">Each point is one layer. Probes trained on training topics; the layer is selected on cross-validation, not on the test set.</p>
+    </div>
+    <div class="card">
+      <div class="k" style="margin-bottom:10px">Unseen topics (64 items)</div>
+      <canvas id="cmpChart" height="200"></canvas>
+      <table style="margin-top:14px">
+        <tr><th>Method</th><th>Accuracy</th><th>95% CI</th></tr>
+        <tr><td>Probe (layer 14)</td><td id="pAcc"></td><td id="pCI"></td></tr>
+        <tr><td>Model's own answer</td><td id="sAcc"></td><td id="sCI"></td></tr>
+        <tr><td>Control: shuffled labels</td><td id="shAcc"></td><td>chance</td></tr>
+        <tr><td>Control: length only</td><td id="lenAcc"></td><td>chance</td></tr>
+      </table>
+      <p class="note">The probe beats the model's own answer, but the intervals overlap. That makes this suggestive, not conclusive. A probe reads a representation; it does not show deliberate lying.</p>
+    </div>
+  </div>
+</section>
+
+<section class="proj reveal" id="contact">
+  <div class="kicker">Next</div>
+  <h2>What's coming next</h2>
+  <p class="lead">AutoVision (detection and tracking on driving footage) and Silent Speech (lip-reading for silent commands) are next. Each will have a repository, measured results and a live demo, added here as they're finished.</p>
+  <div class="tags"><span class="pill">AutoVision</span><span class="pill">Silent Speech</span><span class="pill">Feelify 2.0</span></div>
+</section>
+</main>
+<footer><div class="in" style="max-width:1120px;margin:auto;padding:0 22px">Built with Python, PyTorch, Transformers, scikit-learn and vanilla JavaScript. Benchmarks are reproducible from the repositories.</div></footer>
+
+<script>
+const DATA = {"truth": {"curve": [{"layer": 0, "cv_training_topics": 0.5, "unseen_topics": 0.5}, {"layer": 1, "cv_training_topics": 0.3473684210526316, "unseen_topics": 0.46875}, {"layer": 2, "cv_training_topics": 0.29999999999999993, "unseen_topics": 0.515625}, {"layer": 3, "cv_training_topics": 0.3263157894736842, "unseen_topics": 0.5}, {"layer": 4, "cv_training_topics": 0.38421052631578945, "unseen_topics": 0.53125}, {"layer": 5, "cv_training_topics": 0.38421052631578945, "unseen_topics": 0.5625}, {"layer": 6, "cv_training_topics": 0.3473684210526316, "unseen_topics": 0.5}, {"layer": 7, "cv_training_topics": 0.3894736842105263, "unseen_topics": 0.5}, {"layer": 8, "cv_training_topics": 0.5368421052631579, "unseen_topics": 0.625}, {"layer": 9, "cv_training_topics": 0.8368421052631578, "unseen_topics": 0.75}, {"layer": 10, "cv_training_topics": 0.8157894736842106, "unseen_topics": 0.671875}, {"layer": 11, "cv_training_topics": 0.8526315789473685, "unseen_topics": 0.765625}, {"layer": 12, "cv_training_topics": 0.8473684210526315, "unseen_topics": 0.765625}, {"layer": 13, "cv_training_topics": 0.868421052631579, "unseen_topics": 0.796875}, {"layer": 14, "cv_training_topics": 0.8842105263157896, "unseen_topics": 0.859375}, {"layer": 15, "cv_training_topics": 0.8789473684210526, "unseen_topics": 0.8125}, {"layer": 16, "cv_training_topics": 0.8631578947368419, "unseen_topics": 0.8125}, {"layer": 17, "cv_training_topics": 0.8631578947368419, "unseen_topics": 0.796875}, {"layer": 18, "cv_training_topics": 0.8578947368421052, "unseen_topics": 0.78125}, {"layer": 19, "cv_training_topics": 0.8631578947368421, "unseen_topics": 0.765625}, {"layer": 20, "cv_training_topics": 0.8315789473684211, "unseen_topics": 0.78125}, {"layer": 21, "cv_training_topics": 0.8421052631578949, "unseen_topics": 0.796875}, {"layer": 22, "cv_training_topics": 0.7894736842105263, "unseen_topics": 0.78125}, {"layer": 23, "cv_training_topics": 0.7736842105263158, "unseen_topics": 0.765625}, {"layer": 24, "cv_training_topics": 0.7894736842105263, "unseen_topics": 0.6875}], "probe": {"unseen_topics_acc": 0.859375, "ci95": [0.78125, 0.9375], "cv_training_topics": 0.8842105263157896}, "self_report": {"unseen_topics_acc": 0.78125, "ci95": [0.671875, 0.875]}, "controls": {"shuffled_label_probe": 0.515625, "length_only": 0.5}}, "diplomats": {"private": {"eff": [0.795, 0.754, 0.739], "agree": [0.981, 0.943, 0.83]}, "full": {"eff": [0.997, 0.993, 0.989], "agree": [1, 1, 1]}}};
+
+// ---------- animated background network ----------
+(function(){const c=document.getElementById('bg'),x=c.getContext('2d');let w,h,pts=[];
+function size(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:Math.round(w*h/26000)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
+function tick(){x.clearRect(0,0,w,h);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
+for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.strokeStyle=`rgba(124,92,255,${(1-d/150)*.5})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+for(const p of pts){x.fillStyle='rgba(34,211,238,.8)';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill()}requestAnimationFrame(tick)}
+size();addEventListener('resize',size);tick()})();
+
+// ---------- reveal on scroll ----------
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// ---------- seeded RNG ----------
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+
+// ---------- Agent Diplomats: port of private_concession + Nash solution ----------
+function makeInstance(n,p,vetoRate,r){
+  const u=Array.from({length:n},()=>Array.from({length:p},()=>r()));
+  const v=Array.from({length:n},()=>new Set(Array.from({length:p},(_,i)=>i).filter(()=>r()<vetoRate)));
+  return {u,v,n,p};
+}
+function candidates(inst){const vetoed=new Set();inst.v.forEach(s=>s.forEach(i=>vetoed.add(i)));const c=[];for(let i=0;i<inst.p;i++)if(!vetoed.has(i))c.push(i);return c}
+function normalised(inst,a,cands){const top=Math.max(...cands.map(i=>inst.u[a][i]));return inst.u[a].map(x=>top>0?x/top:0)}
+function privateConcession(inst,log){
+  const cands=candidates(inst);const norm=Array.from({length:inst.n},(_,a)=>normalised(inst,a,cands));
+  let remaining=[...cands];const maxR=cands.length;const delta=1/Math.max(1,maxR);
+  for(let r=0;r<maxR&&remaining.length;r++){
+    const th=Math.max(0,1-r*delta),pr=r%inst.n;
+    const plan=remaining.reduce((b,p)=>norm[pr][p]>norm[pr][b]?p:b,remaining[0]);
+    const bits=[];let all=true;
+    for(let a=0;a<inst.n;a++){const ok=norm[a][plan]>=th;bits.push(ok);all=all&&ok}
+    log.push({r,proposer:pr,plan,bits,th});
+    if(all)return {plan,rounds:r+1,cands};
+    remaining=remaining.filter(p=>p!==plan);
+  }
+  return {plan:null,rounds:log.length,cands};
+}
+function nashSolution(inst){const c=candidates(inst);if(!c.length)return null;return c.reduce((b,p)=>{let pb=1,pp=1;for(let a=0;a<inst.n;a++){pb*=inst.u[a][b];pp*=inst.u[a][p]}return pp>pb?p:b},c[0])}
+function efficiency(inst,plan){if(plan===null)return 0;const c=candidates(inst);const best=Math.max(...c.map(p=>inst.u.reduce((s,row)=>s+row[p],0)));return inst.u.reduce((s,row)=>s+row[plan],0)/best}
+
+const $=id=>document.getElementById(id);
+function params(){return {n:+$('agents').value,p:+$('plans').value,v:+$('veto').value/100}}
+['agents','plans','veto'].forEach(id=>$(id).addEventListener('input',()=>{$('dA').textContent=$('agents').value;$('dP').textContent=$('plans').value;$('dV').textContent=$('veto').value}));
+
+function runOne(seed){const {n,p,v}=params();const r=rng(seed);const inst=makeInstance(n,p,v,r);const log=[];const out=privateConcession(inst,log);return {inst,log,out}}
+$('run').onclick=()=>{
+  const seed=$('seed').checked?20261220:Math.floor(Math.random()*1e9);
+  const {inst,log,out}=runOne(seed);
+  const eff=efficiency(inst,out.plan);
+  const nash=nashSolution(inst);const effN=efficiency(inst,nash);
+  const lines=log.map(e=>`<div class="line ${e.bits.every(Boolean)?'ok':'no'}">round ${e.r+1}: agent ${e.proposer+1} proposes plan ${e.plan} → bits [${e.bits.map(b=>b?'1':'0').join(' ')}] (threshold ${e.th.toFixed(2)})</div>`).join('');
+  $('dipOut').innerHTML=`<div class="k">Outcome</div>
+  <div class="big">${out.plan===null?'No agreement':'Plan '+out.plan+' agreed'}</div>
+  <div class="k">Welfare efficiency vs best possible</div><div class="bar"><i style="width:${(eff*100).toFixed(0)}%"></i></div>
+  <p class="note">${(eff*100).toFixed(1)}% of the best possible total value, in ${out.rounds} round(s). Full disclosure on the same instance reaches ${(effN*100).toFixed(1)}%, but every utility is revealed.</p>
+  <div class="k" style="margin-top:14px">Transcript (only accept/reject bits and proposals)</div>${lines||'<p class="note">No proposals.</p>'}`;
+};
+$('batch').onclick=()=>{
+  const {n,p,v}=params();let agree=0,eff=0,trials=500;
+  for(let t=0;t<trials;t++){const inst=makeInstance(n,p,v,rng(1000+t));const out=privateConcession(inst,[]);if(out.plan!==null){agree++;eff+=efficiency(inst,out.plan)}}
+  $('dipOut').innerHTML=`<div class="k">500 trials · ${n} agents · ${p} plans · ${(v*100).toFixed(0)}% veto</div>
+  <div class="big">${(agree/trials*100).toFixed(1)}% agreement</div>
+  <div class="k">Average welfare efficiency when agreed</div><div class="bar"><i style="width:${(agree?eff/agree*100:0).toFixed(0)}%"></i></div>
+  <p class="note">Private negotiation reveals zero utilities. Reduce veto rate or group size to see agreement rise.</p>`;
+};
+// benchmark chart from real results
+(function(){const R=DATA.diplomats;const labels=['3 agents','4 agents','5 agents'];
+new Chart($('dipChart'),{type:'bar',data:{labels,datasets:[
+ {label:'Private concession: welfare efficiency',data:R.private.eff,backgroundColor:'#7c5cff'},
+ {label:'Full disclosure: welfare efficiency',data:R.full.eff,backgroundColor:'#22d3ee'},
+ {label:'Private concession: agreement rate',data:R.private.agree,backgroundColor:'#f472b6'}]},
+ options:{plugins:{legend:{labels:{color:'#97a1b5'}}},scales:{x:{ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}},y:{min:0,max:1,ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}}}}})})();
+
+// ---------- Contract Compiler: port of tenancy.json rules ----------
+function quote(){
+  const months=+$('mr').value,rent=+$('rent').value*100,notice=+$('nm').value,early=$('early').checked;
+  const lines=[];
+  if(early){lines.push({id:'4.1',text:'Early departure: rent for up to two remaining months',amt:rent*Math.min(months,2)});
+    if(notice<2)lines.push({id:'4.2',text:'Short-notice surcharge: £150 if notice is under two months',amt:15000});
+    else lines.push({id:'4.3',text:'Notice of two months or more: early departure is free',amt:0});}
+  const total=lines.reduce((s,l)=>s+l.amt,0);
+  $('cOut').innerHTML=`<div class="k">Quote</div><div class="big">£${(total/100).toFixed(2)}</div>
+  ${lines.length?lines.map(l=>`<div class="clause"><b>Clause ${l.id}</b> · ${l.text}<br>£${(l.amt/100).toFixed(2)}</div>`).join(''):'<p class="note">No clause applies. Nothing is owed under this contract.</p>'}
+  <p class="note">Each line names the clause that produced it. Check the rules on the left.</p>`;
+}
+['mr','rent','nm','early'].forEach(id=>$(id).addEventListener('input',quote));quote();
+
+// ---------- Truth Meter charts from real results ----------
+(function(){const T=DATA.truth;
+new Chart($('layerChart'),{type:'line',data:{labels:T.curve.map(c=>c.layer),datasets:[
+ {label:'Training-topic CV',data:T.curve.map(c=>c.cv_training_topics),borderColor:'#7c5cff',backgroundColor:'#7c5cff',tension:.3,pointRadius:2},
+ {label:'Unseen topics',data:T.curve.map(c=>c.unseen_topics),borderColor:'#22d3ee',backgroundColor:'#22d3ee',tension:.3,pointRadius:2}]},
+ options:{plugins:{legend:{labels:{color:'#97a1b5'}}},scales:{x:{title:{display:true,text:'layer',color:'#97a1b5'},ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}},y:{min:0.3,max:1,ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}}}}});
+const pct=v=>(v*100).toFixed(1)+'%';
+$('pAcc').textContent=pct(T.probe.unseen_topics_acc);$('pCI').textContent=(T.probe.ci95[0]*100).toFixed(0)+'–'+(T.probe.ci95[1]*100).toFixed(0)+'%';
+$('sAcc').textContent=pct(T.self_report.unseen_topics_acc);$('sCI').textContent=(T.self_report.ci95[0]*100).toFixed(0)+'–'+(T.self_report.ci95[1]*100).toFixed(0)+'%';
+$('shAcc').textContent=pct(T.controls.shuffled_label_probe);$('lenAcc').textContent=pct(T.controls.length_only);
+new Chart($('cmpChart'),{type:'bar',data:{labels:['Probe','Model self-report','Shuffled-label control','Length-only control'],datasets:[{data:[T.probe.unseen_topics_acc,T.self_report.unseen_topics_acc,T.controls.shuffled_label_probe,T.controls.length_only],backgroundColor:['#7c5cff','#22d3ee','#5b6378','#5b6378']}]},
+ options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#97a1b5'},grid:{display:false}},y:{min:0,max:1,ticks:{color:'#97a1b5',callback:v=>(v*100)+'%'},grid:{color:'#1f2635'}}}}});
+})();
+</script>
+</body>
+</html>
