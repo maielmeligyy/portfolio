@@ -73,18 +73,18 @@ footer{padding:50px 0 80px;color:var(--mute);font-size:.9rem;border-top:1px soli
 <body>
 <canvas id="bg"></canvas>
 <nav><div class="in"><div class="logo grad">MAI.AI</div>
-<div class="links"><a href="#diplomats">Diplomats</a><a href="#compiler">Compiler</a><a href="#truth">Truth Meter</a><a href="#estate">Real Estate</a><a href="#driveguard">DriveGuard</a><a href="#autovision">AutoVision</a><a href="#contact">Contact</a></div></div></nav>
+<div class="links"><a href="#diplomats">Diplomats</a><a href="#compiler">Compiler</a><a href="#truth">Truth Meter</a><a href="#estate">Real Estate</a><a href="#driveguard">DriveGuard</a><a href="#autovision">AutoVision</a><a href="#silent">Silent Speech</a><a href="#pan">Pan Whisperer</a><a href="#feelify">Feelify</a><a href="#contact">Contact</a></div></div></nav>
 
 <main>
 <header class="hero">
   <div class="kicker">AI engineer · research & products</div>
   <h1>I build AI systems that <span class="grad">show their work.</span></h1>
-  <p>Six projects with real code, tests and measured results. Each one has a live demo you can play with, and the numbers come from the experiments, not from demos.</p>
+  <p>Nine projects with real code, tests and measured results. Each one has a live demo you can play with, and the numbers come from the experiments, not from demos.</p>
   <div><span class="pill">Multi-agent systems</span><span class="pill">Interpretability</span><span class="pill">Program synthesis</span><span class="pill">Evaluation</span><span class="pill">Privacy</span></div>
   <div style="margin-top:26px"><a class="btn" href="#diplomats">Explore the projects</a> <a class="btn ghost" href="https://github.com/maielmeligyy">GitHub profile</a></div>
   <div class="stats">
-    <div class="stat"><b>6</b><span>complete projects</span></div>
-    <div class="stat"><b>46</b><span>automated tests</span></div>
+    <div class="stat"><b>9</b><span>complete projects</span></div>
+    <div class="stat"><b>71</b><span>automated tests</span></div>
     <div class="stat"><b>2,000</b><span>trials per benchmark setting</span></div>
     <div class="stat"><b>0</b><span>utilities revealed by private negotiation</span></div>
   </div>
@@ -214,11 +214,47 @@ footer{padding:50px 0 80px;color:var(--mute);font-size:.9rem;border-top:1px soli
   </div>
 </section>
 
+<section class="proj reveal" id="silent">
+  <div class="kicker">07 · Silent interfaces</div>
+  <h2>Silent Speech</h2>
+  <p class="lead">Mouth the words, no sound. The page matches the shape of lip movement over time against a few examples you enrol, using dynamic time warping so slower or faster speakers still match. Eight silent commands. "no" and "go" look identical on camera, so the true ceiling is 87.5%, and the system knows it can't do better. All lip data here is simulated, and the webcam path is untested.</p>
+  <p style="margin:14px 0 0"><a class="btn" href="demos/silent-speech/index.html" target="_blank" rel="noopener">Open the live demo &rarr;</a> <a class="btn ghost" href="https://github.com/maielmeligyy/silent-speech" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
+  <div class="grid2"><div class="card"><table><tr><th>Examples enrolled per word</th><th>DTW</th><th>Resample + distance</th></tr>
+  <tr><td>1</td><td>84.5%</td><td>80.1%</td></tr><tr><td>2</td><td>87.4%</td><td>85.2%</td></tr><tr><td>3</td><td>88.6%</td><td>87.1%</td></tr><tr><td>5</td><td>88.2%</td><td>86.2%</td></tr></table>
+  <p class="note">800 simulated trials per row. Best possible: 87.5%.</p></div>
+  <div class="card"><table><tr><th>Camera noise</th><th>DTW accuracy</th></tr>
+  <tr><td>0.012</td><td>88.6%</td></tr><tr><td>0.025</td><td>79.0%</td></tr><tr><td>0.04</td><td>61.6%</td></tr></table>
+  <p class="note">Declining unsure answers helps: at noise 0.012, answering only when the margin is at least 0.2 covers 62% of attempts at 99.4% accuracy.</p></div></div>
+</section>
+<section class="proj reveal" id="pan">
+  <div class="kicker">08 · Audio</div>
+  <h2>Pan Whisperer</h2>
+  <p class="lead">Listens to a pan and names the stage: idle, gentle sizzle, vigorous sizzle or boiling. Five simple measurements per 32 ms, then a tiny 11-node decision tree that runs live in the browser. Press a button on the demo page to play a simulated sound, or use your microphone. It hears heat, not doneness, and was trained on simulated audio only.</p>
+  <p style="margin:14px 0 0"><a class="btn" href="demos/pan-whisperer/index.html" target="_blank" rel="noopener">Open the live demo &rarr;</a> <a class="btn ghost" href="https://github.com/maielmeligyy/pan-whisperer" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
+  <div class="card"><table><tr><th>Simulated test</th><th>Decision tree</th><th>Boosted trees</th><th>"Louder = hotter"</th></tr>
+  <tr><td>same conditions (unseen clips)</td><td>100.0%</td><td>100.0%</td><td>30.8%</td></tr><tr><td>louder room, different mic (domain shift)</td><td>79.6%</td><td>83.8%</td><td>30.4%</td></tr></table>
+  <p class="note">Perfect scores on the simulator show the features carry the signal. The louder, different-microphone row is the more honest one. The page also records labelled clips so the model can be retrained on real cooking.</p></div>
+</section>
+<section class="proj reveal" id="feelify">
+  <div class="kicker">09 · Multimodal</div>
+  <h2>Feelify 2.0</h2>
+  <p class="lead">Reads a face (a small CNN trained on FER-2013) and a voice (an SVM on RAVDESS speech features), pools the two opinions, and says "uncertain" instead of guessing when confidence is low. A music picker learns from corrections. Emotion from faces and voices is a noisy guess, so every number below comes with its caveat.</p>
+  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/feelify-2" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
+  <div class="grid2"><div class="card"><table><tr><th>Held-out accuracy</th><th></th></tr>
+  <tr><td>Face CNN (FER-2013 private test, 7 classes)</td><td>63.2%</td></tr>
+  <tr><td>Voice SVM (unseen actors, 7 classes)</td><td>55.1%</td></tr>
+  <tr><td>Fused (simulated pairing)</td><td>76.1%</td></tr>
+  <tr><td>Fused, answering only if confidence ≥ 0.6</td><td>94.1% on 49% of cases</td></tr></table>
+  <p class="note">Fusing the two beats either alone. Faces and voices come from different people, so pairs with the same label were matched at random. Chance is 1 in 7. Calibration error 0.086 before and 0.017 after temperature scaling.</p></div>
+  <div class="card"><table><tr><th>Simulated user, base model misreads them</th><th>Accuracy</th></tr>
+  <tr><td>after 0 corrections</td><td>61.4%</td></tr><tr><td>after 5 corrections</td><td>68.1%</td></tr><tr><td>after 20 corrections</td><td>69.2%</td></tr><tr><td>after 50 corrections</td><td>70.5%</td></tr></table>
+  <p class="note">Corrections shift the model toward each simulated user. Real users will differ.</p></div></div>
+</section>
 <section class="proj reveal" id="contact">
-  <div class="kicker">Next</div>
-  <h2>What's coming next</h2>
-  <p class="lead">Silent Speech (lip-reading for silent commands), Pan Whisperer (cooking sounds) and Feelify 2.0 need recordings and datasets of their own, so they come next, with tools for collecting that data.</p>
-  <div class="tags"><span class="pill">Silent Speech</span><span class="pill">Pan Whisperer</span><span class="pill">Feelify 2.0</span></div>
+  <div class="kicker">More</div>
+  <h2>Everything is on GitHub</h2>
+  <p class="lead">Each project is its own repository with a README, tests you can run in a minute and honest notes on what it can't do yet. More projects are on the way.</p>
+  <p><a class="btn" href="https://github.com/maielmeligyy" target="_blank" rel="noopener">github.com/maielmeligyy &rarr;</a></p>
 </section>
 </main>
 <footer><div class="in" style="max-width:1120px;margin:auto;padding:0 22px">Built with Python, PyTorch, Transformers, scikit-learn, FastAPI and vanilla JavaScript. Benchmarks are reproducible from the repositories.</div></footer>

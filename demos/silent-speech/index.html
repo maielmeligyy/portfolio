@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silent Speech demo</title>
+<style>
+body{font:16px system-ui;background:#0b0e14;color:#e8ecf3;margin:0 auto;padding:24px;max-width:780px}
+button{padding:10px 16px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+button.g{background:#1f2937}.row{display:flex;align-items:center;gap:10px;margin:6px 0}
+.bar{height:12px;border-radius:6px;background:#6366f1}.card{background:#111827;border-radius:14px;padding:16px;margin:14px 0}
+small{color:#94a3b8}h3{margin:.2em 0}video{display:none}canvas{width:100%;background:#0f172a;border-radius:10px}
+</style></head><body>
+<h1>Silent Speech</h1>
+<p><small>Mouth silently, and the app matches the movement to commands you enrolled. Simulated mode needs no camera. Camera mode runs on your device; frames are never uploaded.</small></p>
+<div class="card"><h3>1. Enrol your commands</h3>
+<button id="enrolSim">Enrol with simulated examples (3 per command)</button>
+<button class="g" id="camStart">Use my camera instead</button>
+<div id="camPanel" style="display:none"><p><small>Pick a command, press Record, mouth it silently for 2 seconds. Do 3 takes for each.</small></p>
+<select id="cmd"></select> <button id="rec">Record (2 s)</button> <span id="enrolCount"></span><video id="v" playsinline></video></div>
+<p id="enrolMsg"><small>Not enrolled yet.</small></p></div>
+<div class="card"><h3>2. Recognise</h3>
+<button id="test">Try a new attempt</button> <button class="g" id="live" style="display:none">Record and recognise (2 s)</button>
+<div id="out"></div><canvas id="plot" width="720" height="120"></canvas></div>
+<script src="silentspeech.js"></script><script src="sim_data.js"></script>
+<script>
+const rec = new Recogniser(), $ = id => document.getElementById(id), counts = {};
+SIM.commands.forEach(c => { const o = document.createElement('option'); o.textContent = c; $('cmd').appendChild(o); counts[c] = 0; });
+function plot(seq) { const g = $('plot').getContext('2d'); g.clearRect(0, 0, 720, 120); ['#22d3ee', '#f472b6', '#facc15'].forEach((col, k) => {
+  g.strokeStyle = col; g.beginPath(); seq.forEach((f, i) => { const x = i * 720 / seq.length, y = 110 - f[k] * 600; i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.stroke(); }); }
+function show(res, truth) {
+  const max = Math.max(...res.ranking.map(r => r[1])), unsure = res.margin < 0.15;
+  $('out').innerHTML = `<h3>${unsure ? 'Not sure: ' + res.best + ' or ' + res.runnerUp + '?' : res.best}</h3><small>margin ${res.margin.toFixed(2)}${truth ? ' · actual: ' + truth : ''}</small>` +
+    res.ranking.map(([c, d]) => `<div class="row"><span style="width:150px">${c}</span><div class="bar" style="width:${(1 - d / max) * 60 + 5}%"></div></div>`).join('');
+}
+$('enrolSim').onclick = () => { for (const c in SIM.enrol) SIM.enrol[c].forEach(s => rec.enrol(c, prepare(s))); $('enrolMsg').innerHTML = '<small>Enrolled 8 commands with 3 simulated examples each.</small>'; };
+$('test').onclick = () => {
+  if (!Object.keys(rec.t).length) { $('enrolMsg').innerHTML = '<small>Enrol first.</small>'; return; }
+  const c = SIM.commands[Math.floor(Math.random() * 8)], seq = SIM.test[c][Math.floor(Math.random() * 4)];
+  plot(prepare(seq)); show(rec.classify(prepare(seq)), c);
+};
+let fm = null, last = null;
+async function startCam() {
+  const load = src => new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
+  await load('https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js');
+  fm = new FaceMesh({ locateFile: f => `https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}` });
+  fm.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: .5, minTrackingConfidence: .5 });
+  fm.onResults(r => { const L = r.multiFaceLandmarks && r.multiFaceLandmarks[0]; if (L) last = frameFeatures(L.map(p => [p.x, p.y])); });
+  const v = $('v'); v.srcObject = await navigator.mediaDevices.getUserMedia({ video: true }); await v.play();
+  (async function loop() { await fm.send({ image: v }); requestAnimationFrame(loop); })();
+}
+function capture(ms = 2000) { return new Promise(res => { const seq = []; const t = setInterval(() => { if (last) seq.push(last); }, 1000 / 30); setTimeout(() => { clearInterval(t); res(seq); }, ms); }); }
+$('camStart').onclick = async () => { try { await startCam(); $('camPanel').style.display = 'block'; $('live').style.display = 'inline-block'; } catch (e) { $('enrolMsg').innerHTML = '<small>Camera could not start: ' + e.message + '. Use simulated mode.</small>'; } };
+$('rec').onclick = async () => { const seq = await capture(); if (seq.length < 20) { $('enrolMsg').innerHTML = '<small>No face seen. Try again.</small>'; return; }
+  const c = $('cmd').value; rec.enrol(c, prepare(seq)); counts[c]++; $('enrolCount').textContent = `${c}: ${counts[c]} take(s)`; };
+$('live').onclick = async () => { const seq = await capture(); if (seq.length < 20) { $('out').innerHTML = '<small>No face seen.</small>'; return; } plot(prepare(seq)); show(rec.classify(prepare(seq))); };
+</script></body></html>

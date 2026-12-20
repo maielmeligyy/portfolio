@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pan Whisperer</title><link rel="icon" href="data:,">
+<style>
+body{font:16px system-ui;background:#0b0e14;color:#e8ecf3;margin:0 auto;padding:24px;max-width:760px}
+button{padding:10px 16px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:inherit;cursor:pointer;margin:4px 6px 4px 0}
+button.g{background:#1f2937}.card{background:#111827;border-radius:14px;padding:16px;margin:14px 0}
+.stage{font-size:1.8rem;font-weight:700}small{color:#94a3b8}canvas{width:100%;background:#0f172a;border-radius:10px}
+.bar{height:10px;background:#1f2937;border-radius:5px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%;background:#22d3ee}
+</style></head><body>
+<h1>Pan Whisperer</h1>
+<p><small>Listens to the pan and says what stage it sounds like. Guidance only; it cannot tell you food is safe or cooked. Audio stays in your browser.</small></p>
+<div class="card"><button id="listen">Listen to my pan (microphone)</button><span style="margin:0 6px"><small>or play a simulated sound:</small></span><button class="g" data-demo="idle">idle</button><button class="g" data-demo="gentle_sizzle">gentle sizzle</button><button class="g" data-demo="vigorous_sizzle">vigorous sizzle</button><button class="g" data-demo="boiling">boiling</button><br><button class="g" id="stop" disabled>Stop</button>
+<div class="stage" id="stage">not listening</div><small id="tip"></small>
+<div style="margin-top:12px"><small>Level</small><div class="bar"><i id="mLevel" style="width:0"></i></div><small>High-frequency share (sizzle)</small><div class="bar"><i id="mHigh" style="width:0"></i></div><small>Low-frequency share (bubbling)</small><div class="bar"><i id="mLow" style="width:0"></i></div></div>
+<canvas id="wave" width="720" height="80"></canvas></div>
+<div class="card"><h3>Help build a real dataset</h3><small>Record a 5 s clip with a label and download it as WAV. Use these to train on real cooking sounds (see the repo README).</small><br>
+<select id="label"><option>idle</option><option>gentle_sizzle</option><option>vigorous_sizzle</option><option>boiling</option></select>
+<button class="g" id="rec" disabled>Record 5 s clip</button> <span id="recmsg"></span></div>
+<script src="panwhisperer.js"></script><script src="tree.js"></script>
+<script>
+const $ = id => document.getElementById(id), TIPS = { idle: 'Quiet. Pan is cold or just warming.', gentle_sizzle: 'Steady gentle sizzle: medium heat.', vigorous_sizzle: 'Loud, spitting sizzle: high heat or lots of moisture. Watch for burning.', boiling: 'Bubbling: liquid is boiling.' };
+let buf0, ctx, stream, proc, rows = [], buf = new Float32Array(0), recording = null, recChunks = [];
+async function start(demo) {
+  ctx = new AudioContext({ sampleRate: SR }); let src;
+  if (demo) { const buf = await ctx.decodeAudioData(await (await fetch('demo/' + demo + '.wav')).arrayBuffer()); src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.start(); stream = { getTracks: () => [] }; rows = []; buf0 = 0; }
+  else { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); src = ctx.createMediaStreamSource(stream); }
+  proc = ctx.createScriptProcessor(2048, 1, 1); src.connect(proc); const mute = ctx.createGain(); mute.gain.value = demo ? 0.3 : 0; proc.connect(mute); mute.connect(ctx.destination);
+  proc.onaudioprocess = e => {
+    const x = e.inputBuffer.getChannelData(0); if (recording) recChunks.push(new Float32Array(x));
+    const m = new Float32Array(buf.length + x.length); m.set(buf); m.set(x, buf.length); buf = m;
+    while (buf.length >= N) { rows.push(frameStats(buf.subarray(0, N))); buf = buf.slice(N); if (rows.length > 94) rows.shift(); }
+    if (rows.length >= 30) update(); draw(x);
+  };
+  $('listen').disabled = !!demo; $('stop').disabled = false; $('rec').disabled = !!demo;
+}
+function update() {
+  const f = clipFeatures(rows), st = treePredict(TREE, f);
+  $('stage').textContent = st.replace('_', ' '); $('tip').textContent = TIPS[st];
+  $('mLevel').style.width = Math.max(0, Math.min(100, (f[0] + 70) / 60 * 100)) + '%';
+  $('mLow').style.width = f[2] * 100 + '%'; $('mHigh').style.width = f[3] * 100 + '%';
+  document.title = 'Pan Whisperer: ' + st;
+}
+function draw(x) { const g = $('wave').getContext('2d'); g.fillStyle = '#0f172a'; g.fillRect(0, 0, 720, 80); g.strokeStyle = '#22d3ee'; g.beginPath(); for (let i = 0; i < x.length; i += 4) { const px = i * 720 / x.length, py = 40 - x[i] * 40 * 4; i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
+function stop() { proc.disconnect(); proc = null; buf = new Float32Array(0); rows = []; stream.getTracks().forEach(t => t.stop()); ctx.close(); $('listen').disabled = false; $('stop').disabled = true; $('rec').disabled = true; $('stage').textContent = 'not listening'; }
+function wav(chunks) { const n = chunks.reduce((s, c) => s + c.length, 0), b = new DataView(new ArrayBuffer(44 + n * 2)); const w = (o, s) => [...s].forEach((c, i) => b.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); b.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, SR, true); b.setUint32(28, SR * 2, true); b.setUint16(32, 2, true); b.setUint16(34, 16, true); w(36, 'data'); b.setUint32(40, n * 2, true);
+  let o = 44; for (const c of chunks) for (const v of c) { b.setInt16(o, Math.max(-1, Math.min(1, v)) * 32767, true); o += 2; } return new Blob([b], { type: 'audio/wav' }); }
+document.querySelectorAll('[data-demo]').forEach(b => b.onclick = () => { if (proc) stop(); start(b.dataset.demo).catch(e => $('stage').textContent = 'could not play: ' + e.message); });
+$('listen').onclick = () => start().catch(e => $('stage').textContent = 'microphone unavailable: ' + e.message);
+$('stop').onclick = stop;
+$('rec').onclick = () => { recChunks = []; recording = true; $('recmsg').textContent = 'recording...'; setTimeout(() => { recording = false; const a = document.createElement('a'); a.href = URL.createObjectURL(wav(recChunks)); a.download = `${$('label').value}_${Date.now()}.wav`; a.click(); $('recmsg').textContent = 'saved ' + a.download; }, 5000); };
+if (location.hash === '#autostart') start();
+</script></body></html>
