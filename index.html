@@ -86,7 +86,7 @@ footer{padding:50px 0 80px;color:var(--mute);font-size:.9rem;border-top:1px soli
     <div class="stat"><b>9</b><span>complete projects</span></div>
     <div class="stat"><b>71</b><span>automated tests</span></div>
     <div class="stat"><b>2,000</b><span>trials per benchmark setting</span></div>
-    <div class="stat"><b>0</b><span>utilities revealed by private negotiation</span></div>
+    <div class="stat"><b>0</b><span>utilities revealed (the first proposal still shows the proposer's top choice)</span></div>
   </div>
 </header>
 
@@ -220,11 +220,11 @@ footer{padding:50px 0 80px;color:var(--mute);font-size:.9rem;border-top:1px soli
   <p class="lead">Mouth the words, no sound. The page matches the shape of lip movement over time against a few examples you enrol, using dynamic time warping so slower or faster speakers still match. Eight silent commands. "no" and "go" look identical on camera, so the true ceiling is 87.5%, and the system knows it can't do better. All lip data here is simulated, and the webcam path is untested.</p>
   <p style="margin:14px 0 0"><a class="btn" href="demos/silent-speech/index.html" target="_blank" rel="noopener">Open the live demo &rarr;</a> <a class="btn ghost" href="https://github.com/maielmeligyy/silent-speech" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
   <div class="grid2"><div class="card"><table><tr><th>Examples enrolled per word</th><th>DTW</th><th>Resample + distance</th></tr>
-  <tr><td>1</td><td>84.5%</td><td>80.1%</td></tr><tr><td>2</td><td>87.4%</td><td>85.2%</td></tr><tr><td>3</td><td>88.6%</td><td>87.1%</td></tr><tr><td>5</td><td>88.2%</td><td>86.2%</td></tr></table>
-  <p class="note">800 simulated trials per row. Best possible: 87.5%.</p></div>
+  <tr><td>1</td><td>84.2% (83.5% to 84.8%)</td><td>78.5%</td></tr><tr><td>2</td><td>86.1% (85.5% to 86.7%)</td><td>82.5%</td></tr><tr><td>3</td><td>86.8% (86.2% to 87.4%)</td><td>84.2%</td></tr><tr><td>5</td><td>86.9% (86.3% to 87.5%)</td><td>85.1%</td></tr></table>
+  <p class="note">8,000 simulated attempts per row (200 simulated speakers). Best possible: 87.5%. An earlier 20-speaker run showed 88.6%, which was sampling noise, so I re-ran it larger.</p></div>
   <div class="card"><table><tr><th>Camera noise</th><th>DTW accuracy</th></tr>
-  <tr><td>0.012</td><td>88.6%</td></tr><tr><td>0.025</td><td>79.0%</td></tr><tr><td>0.04</td><td>61.6%</td></tr></table>
-  <p class="note">Declining unsure answers helps: at noise 0.012, answering only when the margin is at least 0.2 covers 62% of attempts at 99.4% accuracy.</p></div></div>
+  <tr><td>0.012</td><td>86.8%</td></tr><tr><td>0.025</td><td>76.6%</td></tr><tr><td>0.04</td><td>60.0%</td></tr></table>
+  <p class="note">Declining unsure answers helps: at noise 0.012, answering only when the margin is at least 0.2 covers 60% of attempts at 99.5% accuracy.</p></div></div>
 </section>
 <section class="proj reveal" id="pan">
   <div class="kicker">08 · Audio</div>
