@@ -1,5 +1,7 @@
 # Mai Elmeligy · AI engineering
 
+Run `node check.mjs` to verify internal links and assets. With Node 22 and Google Chrome installed, run `node browser-check.mjs` to exercise each app in a temporary loopback server. Set `CHROME` to the browser executable path if needed. The checks use only bundled examples and never enable live capture.
+
 Run `python -m http.server 8000 --bind 127.0.0.1` here and open http://127.0.0.1:8000/. Use HTTP locally or HTTPS when hosted. ES modules and optional media permissions require a compatible browser. The app pages are static snapshots of the linked repositories. The original two demos remain in `demos/` for existing links.
 
 | Interactive app | Implementation and evidence |

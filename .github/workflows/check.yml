@@ -11,3 +11,5 @@ jobs:
         with:
           node-version: '22'
       - run: node check.mjs
+      - name: Exercise all nine demos in headless Chrome
+        run: node browser-check.mjs
