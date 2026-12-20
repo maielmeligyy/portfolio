@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Feelify · Mood radio</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script></head>
+<body><header><div class="wrap bar">
+<strong class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M3 16v5m7-12v18M17 4v28m7-22v16m7-11v6"/></svg>Feelify</strong>
+<nav><a href="#listen">Listen</a><a href="#trials">Paired trials</a></nav>
+<span class="local"><i></i> Local session</span></div></header>
+<main class="wrap" id="listen">
+<section class="intro"><svg viewBox="0 0 640 190" id="wave" aria-hidden="true"></svg>
+<small>MOOD RADIO &nbsp; / &nbsp; 01</small><h1>Find your <em>frequency.</em></h1>
+<p>Choose a mood and set your energy to shape the mix.</p></section>
+<div class="columns"><div class="stack">
+<section class="card controls"><h2>How do you feel?</h2><div id="moods"></div>
+<label for="energy">Energy <output id="level">35</output></label><input type="range" min="0" max="100" value="35" id="energy">
+<div class="ends"><span>Low</span><span>High</span></div></section>
+<section class="card capture"><div class="row"><h2>Signal check</h2><small>OPTIONAL</small></div>
+<p>Compare your energy rating with 6 seconds of facial movement and sound. No emotion detection.</p>
+<button class="primary" id="prepare">Set up camera &amp; mic</button>
+<div hidden id="setup">
+<div class="screen"><video autoplay muted playsinline></video><svg viewBox="0 0 160 120" id="guide" aria-hidden="true"><ellipse cx="80" cy="60" rx="41" ry="55"/></svg></div>
+<p>Line up your eyes and mouth with the guides. Hold your head steady and speak naturally.</p>
+<button class="primary" id="sample" disabled>Start 6-second trial</button>
+<button id="stop">Stop &amp; discard</button></div>
+<div id="status" role="status">Processed on this device. No recordings saved.</div>
+<button id="use" hidden>Use measured activity for this mix</button>
+</section></div>
+<section class="card music"><div class="row"><h2>Your mix</h2><select id="service" aria-label="Music service"><option>Spotify</option><option>Apple Music</option></select></div>
+<div class="cover"><svg id="art" viewBox="0 0 450 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div><small>FEELIFY &nbsp; / &nbsp; 05 TRACKS</small><h3 id="title"></h3></div></div>
+<div id="tracks"></div><p class="hint">Open a track to search the selected music catalogue in a new tab.</p></section></div>
+<section class="card results" id="trials"><div class="row"><h2>Paired trials</h2><button id="clear" disabled>Clear session</button></div>
+<p id="summary" aria-live="polite"></p><div class="scroll" hidden id="data"><table>
+<thead><tr><th>Trial</th><th>Your energy</th><th>Face area</th><th>Sound</th><th>Combined</th><th>Baseline</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div>
+<details><summary>What do the numbers mean?</summary>
+<p>Rate your energy before each trial. The same six seconds supply every estimate. Changes in brightness patterns around the eyes and mouth estimate movement. Microphone amplitude estimates sound level. The combined score averages the two on an arbitrary 0–100 scale. The baseline always guesses 50.</p>
+<p>Mean absolute error (MAE) is the average distance from your rating in points. Lower is closer. Scores are experimental. Lighting, alignment, head motion, noise and microphone gain can all skew results. There is no face verification, psychological assessment or validated mood inference. Track tags are editorial.</p></details></section>
+<footer>Feelify &nbsp; / &nbsp; Local listening lab</footer>
+</main></body></html>

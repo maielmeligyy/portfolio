@@ -1,463 +1,83 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mai Elmeligy — AI Engineering Portfolio</title>
-<meta name="claude:search" content="Interactive AI engineering portfolio by Mai Elmeligy with live demos: a privacy-preserving multi-agent negotiation simulator, a contract quote compiler with traced clauses, and a truth-probe interpretability study with measured results.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Mai Elmeligy · AI Engineering</title>
+<meta name="description" content="Explore nine interactive projects by Mai Elmeligy across model interpretability, negotiation, computer vision, sound and software engineering.">
+<link rel="stylesheet" href="explorer.css">
 <style>
-:root{--bg:#07080c;--panel:#0e1119;--panel2:#141a26;--ink:#eef1f7;--mute:#97a1b5;--line:#1f2635;
---a:#7c5cff;--b:#22d3ee;--c:#f472b6;--ok:#34d399;--grad:linear-gradient(120deg,#7c5cff,#22d3ee 55%,#f472b6)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
-h1,h2,h3,.display{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0}
-code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.9em}
-a{color:var(--b);text-decoration:none}
-a:hover{text-decoration:underline}
-canvas#bg{position:fixed;inset:0;z-index:-1;opacity:.55}
-nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,8,12,.6);border-bottom:1px solid var(--line)}
-nav .in{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
-nav .logo{font-family:"Space Grotesk";font-weight:700}
-nav .links a{color:var(--mute);margin-left:20px;font-size:.92rem}
-nav .links a:hover{color:var(--ink);text-decoration:none}
-main{max-width:1120px;margin:auto;padding:0 22px}
-.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;padding:60px 0 40px}
-.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);line-height:1.02}
-.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:640px;color:var(--mute);font-size:1.15rem;margin:20px 0 28px}
-.pill{display:inline-block;padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;color:var(--mute);margin:0 6px 8px 0;background:var(--panel)}
-.btn{display:inline-block;padding:12px 20px;border-radius:12px;background:var(--grad);color:#05060a;font-weight:600;border:0;cursor:pointer;font-family:inherit;font-size:.95rem}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn:hover{filter:brightness(1.1);text-decoration:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:36px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat b{display:block;font-family:"Space Grotesk";font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat span{color:var(--mute);font-size:.85rem}
-section.proj{padding:70px 0;border-top:1px solid var(--line)}
-.kicker{font-family:"JetBrains Mono";color:var(--b);font-size:.8rem;text-transform:uppercase;letter-spacing:.14em}
-.proj h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:8px 0 12px}
-.proj .lead{color:var(--mute);max-width:720px;font-size:1.05rem}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:22px}
-.grid2{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
-@media (max-width:860px){.grid2{grid-template-columns:1fr}nav .links a{display:none}}
-label{display:block;font-size:.86rem;color:var(--mute);margin:12px 0 4px}
-input[type=range]{width:100%;accent-color:var(--a)}
-input[type=number],select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:inherit}
-.check{display:flex;gap:10px;align-items:center;margin-top:12px;color:var(--mute);font-size:.92rem}
-.out{min-height:180px}
-.k{color:var(--mute);font-size:.8rem;text-transform:uppercase;letter-spacing:.08em}
-.big{font-family:"Space Grotesk";font-size:2.3rem;margin:4px 0 14px}
-.bar{height:10px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:6px 0 14px}
-.bar i{display:block;height:100%;background:var(--grad);transition:width .6s ease}
-.line{font-family:"JetBrains Mono";font-size:.82rem;color:var(--mute);border-left:2px solid var(--line);padding:4px 10px;margin:6px 0;animation:in .35s ease both}
-.line.ok{border-color:var(--ok);color:var(--ok)}
-.line.no{border-color:#f87171;color:#f87171}
-@keyframes in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right}
-th:first-child,td:first-child{text-align:left}
-th{color:var(--mute);font-weight:600}
-.note{color:var(--mute);font-size:.88rem;margin-top:12px}
-.clause{font-family:"JetBrains Mono";font-size:.82rem;background:var(--panel2);border-radius:10px;padding:10px 12px;margin-top:8px;word-break:break-word}
-.tags{margin-top:16px}
-footer{padding:50px 0 80px;color:var(--mute);font-size:.9rem;border-top:1px solid var(--line)}
-.reveal{opacity:0;transform:translateY(18px);transition:all .8s ease}
-.reveal.on{opacity:1;transform:none}
-</style>
-</head>
-<body>
-<canvas id="bg"></canvas>
-<nav><div class="in"><div class="logo grad">MAI.AI</div>
-<div class="links"><a href="#diplomats">Diplomats</a><a href="#compiler">Compiler</a><a href="#truth">Truth Meter</a><a href="#estate">Real Estate</a><a href="#driveguard">DriveGuard</a><a href="#autovision">AutoVision</a><a href="#silent">Silent Speech</a><a href="#pan">Pan Whisperer</a><a href="#feelify">Feelify</a><a href="#contact">Contact</a></div></div></nav>
+*{box-sizing:border-box}body{margin:0;color:#eff5fa;background:#080f19;font:1rem/1.6 system-ui,sans-serif}.wrap{width:min(1160px,90%);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:1.55rem 0;border-bottom:1px solid #233844;flex-wrap:wrap;gap:1rem}
+header b{letter-spacing:-.05em;font-size:1.4rem}a{color:#abeedb;text-underline-offset:.3rem}a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #fec78e;outline-offset:4px}
+.hero{display:grid;grid-template-columns:1.35fr 1fr;gap:5vw;align-items:center;padding:clamp(3rem,8vw,7rem) 0;border-bottom:1px solid #233844}
+h1{font-size:clamp(2.7rem,6vw,5.15rem);line-height:1.03;margin:0;letter-spacing:-.065em}em{font-style:normal;background:linear-gradient(115deg,#b3a5ff,#71e2fd 50%,#a5f1d5);background-clip:text;color:transparent}
+.hero p{font-size:1.13rem;color:#c2d0de;max-width:48ch}.hero small{display:block;font: .9rem monospace;color:#9cebd0;letter-spacing:.08em}
+figure{border:1px solid #354460;border-radius:1.25rem;background:radial-gradient(ellipse at 95% 0%,#15374c,transparent 75%),#111d32;padding:1.7rem;margin:0}figure a{display:inline-block;margin-top:1rem}figure b{display:block;font-size:1.35rem;letter-spacing:-.03em;margin:1rem 0}figure svg{width:100%;display:block}figcaption{font-size:.92rem;color:#b5cada}
+footer{border:0;border-top:1px solid #233844}footer a{overflow-wrap:anywhere}
+@media(max-width:790px){.hero{grid-template-columns:1fr}figure{padding:1.2rem}}
+</style></head><body>
+<header class="wrap"><b>MAI.AI</b><span>Mai Elmeligy · AI Engineering</span><a href="https://github.com/maielmeligyy">GitHub profile</a></header>
+<main><div class="hero wrap"><div><h1>AI systems that<br><em>show their work.</em></h1>
+<p>I’m Mai Elmeligy. I build experiments you can inspect, from the votes behind a group decision to the clauses behind a bill.</p><a href="#projects">Explore the projects</a></div>
+<figure><small>TRUTH METER · QWEN2.5 0.5B</small><b>Can a probe outperform a direct answer?</b>
+<svg viewBox="0 0 330 127" role="img" aria-label="Probe 53 correct, direct answers 50 correct, both out of 64"><g font-size="14" fill="#ebf2ff"><text x="0" y="19">Layer 13 probe</text><text x="330" y="19" text-anchor="end">53 / 64</text><text x="0" y="81">Direct answer</text><text x="330" y="81" text-anchor="end">50 / 64</text></g><g stroke-width="12"><path stroke="#263b53" d="M0 39H330 M0 102H330"/><path stroke="#86efd1" d="M0 39H273.28"/><path stroke="#b6acff" d="M0 102H257.81"/></g></svg>
+<figcaption>The result is inconclusive. The paired 95% interval for the difference ranges from −1.6 to +12.5 percentage points.</figcaption>
+<a href="apps/truth-meter/index.html">Inspect the predictions</a></figure></div>
+<section class="wrap collection" id="projects" aria-labelledby="projectsTitle">
+<div class="collection-intro"><div><p class="tagline">PROJECT EXPLORER</p><h2 id="projectsTitle">Nine working demos.</h2></div><p>Try the examples without sharing a recording. Camera and microphone features are optional. Model downloads contact external hosts.</p></div>
+<div class="filters" role="group" aria-label="Filter projects"><button type="button" data-group="All" aria-pressed="true">All</button><button type="button" data-group="Models" aria-pressed="false">Models</button><button type="button" data-group="Vision" aria-pressed="false">Vision</button><button type="button" data-group="Audio" aria-pressed="false">Audio</button><button type="button" data-group="Tools" aria-pressed="false">Tools</button><span role="status" id="count">9 projects</span></div>
+<div class="catalog">
+<article class="entry" data-category="Models" id="truth" style="--tone:#85efd0">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M15 78H179M15 13V78"/><path d="M16 62 L32 66 L46 61 L60 55 L74 48 L88 53 L102 30 L116 36 L130 20 L145 32 L161 29 L177 35"/><circle cx="130" cy="20" r="5"/></svg></div>
+<div class="entry-text"><span class="tagline">RECORDED PREDICTIONS</span><h3><a href="apps/truth-meter/index.html">Truth Meter</a></h3><p>Compare three frozen language models. Filter individual claims and change the threshold for a true prediction.</p>
+<details><summary>Methods and limits</summary><p>The Qwen probe classified 53 of 64 held-out claims correctly. Direct answers scored 50. The paired interval includes zero.</p></details>
+<div class="actions"><a href="apps/truth-meter/index.html" aria-label="Open Truth Meter">Open demo</a><a href="https://github.com/maielmeligyy/truth-meter" aria-label="Truth Meter source on GitHub">GitHub</a></div></div></article>
 
-<main>
-<header class="hero">
-  <div class="kicker">AI engineer · research & products</div>
-  <h1>I build AI systems that <span class="grad">show their work.</span></h1>
-  <p>Nine projects with real code, tests and measured results. Each one has a live demo you can play with, and the numbers come from the experiments, not from demos.</p>
-  <div><span class="pill">Multi-agent systems</span><span class="pill">Interpretability</span><span class="pill">Program synthesis</span><span class="pill">Evaluation</span><span class="pill">Privacy</span></div>
-  <div style="margin-top:26px"><a class="btn" href="#diplomats">Explore the projects</a> <a class="btn ghost" href="https://github.com/maielmeligyy">GitHub profile</a></div>
-  <div class="stats">
-    <div class="stat"><b>9</b><span>complete projects</span></div>
-    <div class="stat"><b>71</b><span>automated tests</span></div>
-    <div class="stat"><b>2,000</b><span>trials per benchmark setting</span></div>
-    <div class="stat"><b>0</b><span>utilities revealed (the first proposal still shows the proposer's top choice)</span></div>
-  </div>
-</header>
+<article class="entry" data-category="Models" id="diplomats" style="--tone:#bcacff">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M40 48L91 18L147 50L91 81Z M40 48H147 M91 18V81"/><circle cx="40" cy="48" r="8"/><circle cx="91" cy="18" r="8"/><circle cx="147" cy="50" r="8"/><circle cx="91" cy="81" r="8"/></svg></div>
+<div class="entry-text"><span class="tagline">NEGOTIATION SIMULATOR</span><h3><a href="apps/agent-diplomats/index.html">Agent Diplomats</a></h3><p>Change the group size and veto rate, then replay every proposal and vote from a seeded simulation.</p>
+<details><summary>Methods and limits</summary><p>The simulator uses scripted agents. In a separate ten-trial CPU experiment, Qwen agreed quickly but had lower average fairness on successful deals. The first scripted proposal exposes a preference.</p></details>
+<div class="actions"><a href="apps/agent-diplomats/index.html" aria-label="Open Agent Diplomats">Open demo</a><a href="https://github.com/maielmeligyy/agent-diplomats" aria-label="Agent Diplomats source on GitHub">GitHub</a></div></div></article>
 
-<!-- AGENT DIPLOMATS -->
-<section class="proj reveal" id="diplomats">
-  <div class="kicker">01 · Multi-agent negotiation</div>
-  <h2>Agent Diplomats</h2>
-  <p class="lead">Personal AI agents agree on a shared plan without revealing private preferences. Agents only exchange accept/reject bits. The simulator below runs the same protocol as the benchmark. Try different group sizes and watch privacy cost welfare.</p>
-  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/agent-diplomats" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="grid2">
-    <div class="card">
-      <label>Agents: <span id="dA">3</span></label><input type="range" id="agents" min="2" max="6" value="3">
-      <label>Candidate plans: <span id="dP">30</span></label><input type="range" id="plans" min="8" max="60" value="30">
-      <label>Veto rate per agent: <span id="dV">15</span>%</label><input type="range" id="veto" min="0" max="40" value="15">
-      <div class="check"><input type="checkbox" id="seed" checked> <span>Reproducible random seed</span></div>
-      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn" id="run">Run negotiation</button><button class="btn ghost" id="batch">Run 500 trials</button></div>
-      <p class="note">Each proposer offers its own favourite remaining plan. Everyone else answers accept or reject against a shrinking threshold. Nobody reveals a utility. The browser uses its own random numbers, so results differ slightly from the Python benchmark.</p>
-    </div>
-    <div class="card out" id="dipOut"><div class="k">Result</div><div class="big">—</div><p class="note">Press run to start.</p></div>
-  </div>
-  <div class="card">
-    <div class="k" style="margin-bottom:10px">Benchmark: privacy versus welfare (2,000 trials per setting, from experiments/results.json)</div>
-    <canvas id="dipChart" height="110"></canvas>
-  </div>
-</section>
+<article class="entry" data-category="Tools" id="compiler" style="--tone:#ffcf93">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M55 10H114L132 28V86H55ZM114 10V28H132M69 29H95M69 42H118M69 55H110M69 68H95"/><circle cx="134" cy="65" r="20"/><path d="M125 65L132 72L144 57"/></svg></div>
+<div class="entry-text"><span class="tagline">RULE ENGINE</span><h3><a href="apps/contract-compiler/index.html">Contract Compiler</a></h3><p>Compare tenancy and subscription terms. Follow each charge back to the clause that triggered it.</p>
+<details><summary>Methods and limits</summary><p>The calculator uses two fictional examples. The Python package imports PDF, DOCX and TXT for human review. Scanned pages need separate OCR. This is a programming exercise, not legal guidance.</p></details>
+<div class="actions"><a href="apps/contract-compiler/index.html" aria-label="Open Contract Compiler">Open demo</a><a href="https://github.com/maielmeligyy/contract-compiler" aria-label="Contract Compiler source on GitHub">GitHub</a></div></div></article>
 
-<!-- CONTRACT COMPILER -->
-<section class="proj reveal" id="compiler">
-  <div class="kicker">02 · Program synthesis for contracts</div>
-  <h2>Contract Compiler</h2>
-  <p class="lead">Clauses become checkable rules. Every quote is traced to the clause that produced it, so a wrong number can't hide. The compiler rejects unknown variables and unsafe expressions before any answer is given. Below is a worked example based on the illustrative tenancy contract in the repository.</p>
-  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/contract-compiler" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="grid2">
-    <div class="card">
-      <label>Months remaining on the contract</label><input type="number" id="mr" value="3" min="0" max="24">
-      <label>Monthly rent (£)</label><input type="number" id="rent" value="600" min="0" step="10">
-      <label>Notice given (months)</label><input type="number" id="nm" value="1" min="0" max="12" step="0.5">
-      <div class="check"><input type="checkbox" id="early" checked> <span>Leaving before the end of the contract</span></div>
-      <p class="note">Rules: clause 4.1 charges rent for up to two remaining months. Clause 4.2 adds £150 if notice is under two months. Clause 4.3 is free when notice is two months or more.</p>
-    </div>
-    <div class="card out" id="cOut"></div>
-  </div>
-</section>
+<article class="entry" data-category="Vision" id="autovision" style="--tone:#86dbff">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M58 85L85 11M124 11L154 85M104 15V26M104 38V54M104 68V82"/><rect x="49" y="36" width="44" height="27" rx="3"/><rect x="114" y="17" width="28" height="19" rx="3"/></svg></div>
+<div class="entry-text"><span class="tagline">VIDEO LAB</span><h3><a href="apps/autovision/index.html">AutoVision</a></h3><p>Step through synthetic traffic or open a local clip. Draw reference boxes to score detections.</p>
+<details><summary>Methods and limits</summary><p>The default tracker uses changes in brightness. Optional EfficientDet weights add object labels. Matching boxes measures localization, without validating identity or distance.</p></details>
+<div class="actions"><a href="apps/autovision/index.html" aria-label="Open AutoVision">Open demo</a><a href="https://github.com/maielmeligyy/autovision" aria-label="AutoVision source on GitHub">GitHub</a></div></div></article>
 
-<!-- TRUTH METER -->
-<section class="proj reveal" id="truth">
-  <div class="kicker">03 · Interpretability</div>
-  <h2>Truth Meter</h2>
-  <p class="lead">Do open language models store a truth signal internally? Linear probes on hidden states predict whether a statement is true. They are scored on topics the probe never saw in training, against a shuffled-label control and the model's own True/False answer. The chart below is measured on Qwen2.5-0.5B-Instruct.</p>
-  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/truth-meter" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="grid2">
-    <div class="card">
-      <div class="k" style="margin-bottom:10px">Probe accuracy by layer</div>
-      <canvas id="layerChart" height="200"></canvas>
-      <p class="note">Each point is one layer. Probes trained on training topics; the layer is selected on cross-validation, not on the test set.</p>
-    </div>
-    <div class="card">
-      <div class="k" style="margin-bottom:10px">Unseen topics (64 items)</div>
-      <canvas id="cmpChart" height="200"></canvas>
-      <table style="margin-top:14px">
-        <tr><th>Method</th><th>Accuracy</th><th>95% CI</th></tr>
-        <tr><td>Probe (layer 14)</td><td id="pAcc"></td><td id="pCI"></td></tr>
-        <tr><td>Model's own answer</td><td id="sAcc"></td><td id="sCI"></td></tr>
-        <tr><td>Control: shuffled labels</td><td id="shAcc"></td><td>chance</td></tr>
-        <tr><td>Control: length only</td><td id="lenAcc"></td><td>chance</td></tr>
-      </table>
-      <p class="note">The probe beats the model's own answer, but the intervals overlap. That makes this suggestive, not conclusive. A probe reads a representation; it does not show deliberate lying.</p>
-    </div>
-  </div>
-</section>
+<article class="entry" data-category="Vision" id="driveguard" style="--tone:#a9e7ba">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 47Q94 -11 166 47Q94 105 22 47Z"/><circle cx="94" cy="47" r="24"/><circle cx="94" cy="47" r="8"/><path d="M15 29V12H34 M153 12H172V29 M15 64V81H34M153 81H172V64"/></svg></div>
+<div class="entry-text"><span class="tagline">LANDMARKS</span><h3><a href="apps/driveguard/index.html">DriveGuard</a></h3><p>Calibrate a reference pose, inspect eye closure and label frames in a recording.</p>
+<details><summary>Methods and limits</summary><p>MediaPipe estimates landmarks in a local video. The synthetic demo illustrates the measurements. No safety validation. Use only for retrospective analysis, never while driving.</p></details>
+<div class="actions"><a href="apps/driveguard/index.html" aria-label="Open DriveGuard">Open demo</a><a href="https://github.com/maielmeligyy/driveguard" aria-label="DriveGuard source on GitHub">GitHub</a></div></div></article>
 
+<article class="entry" data-category="Vision" id="silent" style="--tone:#ffb59e">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M22 46Q69 10 94 30Q119 10 166 46Q94 109 22 46Z M22 46Q94 36 166 46Q94 67 22 46Z"/><circle cx="22" cy="46" r="3"/><circle cx="94" cy="30" r="3"/><circle cx="166" cy="46" r="3"/><circle cx="94" cy="78" r="3"/><circle cx="94" cy="42" r="3"/><circle cx="94" cy="56" r="3"/></svg></div>
+<div class="entry-text"><span class="tagline">LIP MOVEMENT</span><h3><a href="apps/silent-speech/index.html">Silent Speech</a></h3><p>Record your own examples, then compare a new lip movement with templates using dynamic time warping.</p>
+<details><summary>Methods and limits</summary><p>The sample sequences are simulated. Similar mouth shapes can be ambiguous. Test on new recordings from a separate session. This tool recognizes enrolled commands only.</p></details>
+<div class="actions"><a href="apps/silent-speech/index.html" aria-label="Open Silent Speech">Open demo</a><a href="https://github.com/maielmeligyy/silent-speech" aria-label="Silent Speech source on GitHub">GitHub</a></div></div></article>
 
-<!-- REAL ESTATE -->
-<section class="proj reveal" id="estate">
-  <div class="kicker">04 · Applied ML for sales teams</div>
-  <h2>AI Real Estate Suite</h2>
-  <p class="lead">Lead scoring, client memory, unit matching and follow-up drafts behind one API. Type what a client says and see the preferences it extracts, the units it ranks (with reasons) and the message it drafts. The units are simulated; no real client data is used.</p>
-  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/real-estate-suite" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="grid2">
-    <div class="card">
-      <label>Client note</label>
-      <textarea id="reNote" rows="4" style="width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit">Wants a 4 bedroom villa in Sheikh Zayed, up to 12 million</textarea>
-      <p class="note">Try: "budget 2 million, studio at the marina" or "3 bed townhouse north coast under 9 m".</p>
-      <table style="margin-top:10px"><tr><th>Lead model (synthetic leads)</th><th>Result</th></tr>
-      <tr><td>AUC</td><td>0.727</td></tr><tr><td>Best possible AUC</td><td>0.728</td></tr><tr><td>Top-20% lift</td><td>2.15x</td></tr></table>
-    </div>
-    <div class="card out" id="reOut"></div>
-  </div>
-</section>
+<article class="entry" data-category="Audio" id="pan" style="--tone:#ffcf93">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M19 42v8"/><path d="M24 39.483245838738114v13.033508322523769"/><path d="M29 34.610756154545165v22.778487690909675"/><path d="M34 33.223869410102225v25.552261179795558"/><path d="M39 39.38461535684729v13.230769286305417"/><path d="M44 32.58408813452166v26.831823730956682"/><path d="M49 21.922598657493907v48.154802685012186"/><path d="M54 20.87228081881637v50.25543836236726"/><path d="M59 32.69053716129824v26.61892567740352"/><path d="M64 31.540765438120747v28.918469123758506"/><path d="M69 14.76820083583993v62.46359832832014"/><path d="M74 11.481380833355303v69.0372383332894"/><path d="M79 24.931473394983172v42.137053210033656"/><path d="M84 35.469796775806344v21.060406448387315"/><path d="M89 14.65212276315404v62.69575447369192"/><path d="M94 8.291220399277798v75.4175592014444"/><path d="M99 19.82151705613081v52.35696588773838"/><path d="M104 41.55720271715259v8.88559456569482"/><path d="M109 20.65502178212522v50.68995643574956"/><path d="M114 12.568550376830466v66.86289924633907"/><path d="M119 20.331835299605785v51.33632940078843"/><path d="M124 37.799540310191894v16.400919379616212"/><path d="M129 29.84150605555235v32.3169878888953"/><path d="M134 23.12806617074438v45.74386765851124"/><path d="M139 27.508809739668777v36.982380520662446"/><path d="M144 37.555809251470514v16.888381497058973"/><path d="M149 38.40405337614764v15.191893247704732"/><path d="M154 36.748279329680265v18.50344134063947"/><path d="M159 40.000428849867774v11.999142300264454"/><path d="M164 41.166663121462605v9.666673757074795"/></svg></div>
+<div class="entry-text"><span class="tagline">AUDIO CLASSIFIER</span><h3><a href="apps/pan-whisperer/index.html">Pan Whisperer</a></h3><p>Play a synthetic clip, inspect the audio features or train a personal classifier using microphone recordings.</p>
+<details><summary>Methods and limits</summary><p>The supplied examples are synthetic. Appliances, room noise and microphone placement affect classification. Never use a sound label to decide food safety.</p></details>
+<div class="actions"><a href="apps/pan-whisperer/index.html" aria-label="Open Pan Whisperer">Open demo</a><a href="https://github.com/maielmeligyy/pan-whisperer" aria-label="Pan Whisperer source on GitHub">GitHub</a></div></div></article>
 
-<!-- DRIVEGUARD -->
-<section class="proj reveal" id="driveguard">
-  <div class="kicker">05 · Driver monitoring</div>
-  <h2>DriveGuard</h2>
-  <p class="lead">Fatigue and distraction detection from eye closure and head turn. Pick a simulated driver and watch the monitor decide. The blue line is eye openness, the pink line is head turn, and the grey line is the closed-eye threshold. Experimental, and tested only on simulated drivers.</p>
-  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/driveguard" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="card">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-      <button class="btn ghost" data-dg="alert">Alert driver</button><button class="btn ghost" data-dg="drowsy">Drowsy driver</button><button class="btn ghost" data-dg="distracted">Distracted driver</button>
-      <span id="dgBadge" class="pill" style="margin-left:auto;font-weight:700">calibrating</span>
-    </div>
-    <canvas id="dgPlot" width="900" height="200" style="width:100%;margin-top:12px;background:var(--panel2);border-radius:12px"></canvas>
-    <p class="note" id="dgNums"></p>
-    <table style="margin-top:8px"><tr><th>Simulated held-out windows</th><th>Learned model</th><th>Rule baseline</th></tr><tr><td>Accuracy (noise 0.015)</td><td>97.1%</td><td>82.9%</td></tr><tr><td>Accuracy (noise 0.05)</td><td>94.4%</td><td>81.8%</td></tr></table>
-  </div>
-</section>
+<article class="entry" data-category="Audio" id="feelify" style="--tone:#e7a6ef">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(-30 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(-23 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(-16 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(-9 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(-2 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(5 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(12 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(19 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(26 94 47)"/><ellipse cx="94" cy="47" rx="58" ry="17" transform="rotate(33 94 47)"/></svg></div>
+<div class="entry-text"><span class="tagline">PAIRED SIGNALS</span><h3><a href="apps/feelify-2/index.html">Feelify 2.0</a></h3><p>Choose a listening mood or compare paired movement and sound measurements with your own energy rating.</p>
+<details><summary>Methods and limits</summary><p>The optional trial measures motion and loudness. It cannot determine emotion. Opening a music search sends the selected track query to the provider.</p></details>
+<div class="actions"><a href="apps/feelify-2/index.html" aria-label="Open Feelify 2.0">Open demo</a><a href="https://github.com/maielmeligyy/feelify-2" aria-label="Feelify 2.0 source on GitHub">GitHub</a></div></div></article>
 
-<!-- AUTOVISION -->
-<section class="proj reveal" id="autovision">
-  <div class="kicker">06 · Computer vision</div>
-  <h2>AutoVision</h2>
-  <p class="lead">Object detection, tracking that keeps identities through occlusion, and a collision-risk estimate from a single camera. The time-to-collision calculator below runs the same estimate as the repository: it fits the growth of an object's apparent height.</p>
-  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/autovision" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="grid2">
-    <div class="card">
-      <img alt="Detector and tracker output on a photo: two parrots with boxes and track IDs" src="data:image/jpeg;base64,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" style="width:100%;border-radius:12px">
-      <p class="note">Real detector and tracker on a real photo, shifted across 24 frames.</p>
-    </div>
-    <div class="card">
-      <label>True time to contact: <span id="ttcT">4.0</span> s</label><input type="range" id="ttcTrue" min="1" max="8" step="0.1" value="4">
-      <label>Measurement noise (pixels): <span id="ttcN">1.0</span></label><input type="range" id="ttcNoise" min="0" max="4" step="0.5" value="1">
-      <div id="ttcOut" style="margin-top:12px"></div>
-      <table style="margin-top:12px"><tr><th>Tracker (20 simulated scenes)</th><th>MOTA</th><th>ID switches</th></tr><tr><td>ByteTracker (this repo)</td><td>0.891</td><td>0.1</td></tr><tr><td>Greedy baseline</td><td>0.693</td><td>33.2</td></tr></table>
-    </div>
-  </div>
-</section>
-
-<section class="proj reveal" id="silent">
-  <div class="kicker">07 · Silent interfaces</div>
-  <h2>Silent Speech</h2>
-  <p class="lead">Mouth the words, no sound. The page matches the shape of lip movement over time against a few examples you enrol, using dynamic time warping so slower or faster speakers still match. Eight silent commands. "no" and "go" look identical on camera, so the true ceiling is 87.5%, and the system knows it can't do better. All lip data here is simulated, and the webcam path is untested.</p>
-  <p style="margin:14px 0 0"><a class="btn" href="demos/silent-speech/index.html" target="_blank" rel="noopener">Open the live demo &rarr;</a> <a class="btn ghost" href="https://github.com/maielmeligyy/silent-speech" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="grid2"><div class="card"><table><tr><th>Examples enrolled per word</th><th>DTW</th><th>Resample + distance</th></tr>
-  <tr><td>1</td><td>84.2% (83.5% to 84.8%)</td><td>78.5%</td></tr><tr><td>2</td><td>86.1% (85.5% to 86.7%)</td><td>82.5%</td></tr><tr><td>3</td><td>86.8% (86.2% to 87.4%)</td><td>84.2%</td></tr><tr><td>5</td><td>86.9% (86.3% to 87.5%)</td><td>85.1%</td></tr></table>
-  <p class="note">8,000 simulated attempts per row (200 simulated speakers). Best possible: 87.5%. An earlier 20-speaker run showed 88.6%, which was sampling noise, so I re-ran it larger.</p></div>
-  <div class="card"><table><tr><th>Camera noise</th><th>DTW accuracy</th></tr>
-  <tr><td>0.012</td><td>86.8%</td></tr><tr><td>0.025</td><td>76.6%</td></tr><tr><td>0.04</td><td>60.0%</td></tr></table>
-  <p class="note">Declining unsure answers helps: at noise 0.012, answering only when the margin is at least 0.2 covers 60% of attempts at 99.5% accuracy.</p></div></div>
-</section>
-<section class="proj reveal" id="pan">
-  <div class="kicker">08 · Audio</div>
-  <h2>Pan Whisperer</h2>
-  <p class="lead">Listens to a pan and names the stage: idle, gentle sizzle, vigorous sizzle or boiling. Five simple measurements per 32 ms, then a tiny 11-node decision tree that runs live in the browser. Press a button on the demo page to play a simulated sound, or use your microphone. It hears heat, not doneness, and was trained on simulated audio only.</p>
-  <p style="margin:14px 0 0"><a class="btn" href="demos/pan-whisperer/index.html" target="_blank" rel="noopener">Open the live demo &rarr;</a> <a class="btn ghost" href="https://github.com/maielmeligyy/pan-whisperer" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="card"><table><tr><th>Simulated test</th><th>Decision tree</th><th>Boosted trees</th><th>"Louder = hotter"</th></tr>
-  <tr><td>same conditions (unseen clips)</td><td>100.0%</td><td>100.0%</td><td>30.8%</td></tr><tr><td>louder room, different mic (domain shift)</td><td>79.6%</td><td>83.8%</td><td>30.4%</td></tr></table>
-  <p class="note">Perfect scores on the simulator show the features carry the signal. The louder, different-microphone row is the more honest one. The page also records labelled clips so the model can be retrained on real cooking.</p></div>
-</section>
-<section class="proj reveal" id="feelify">
-  <div class="kicker">09 · Multimodal</div>
-  <h2>Feelify 2.0</h2>
-  <p class="lead">Reads a face (a small CNN trained on FER-2013) and a voice (an SVM on RAVDESS speech features), pools the two opinions, and says "uncertain" instead of guessing when confidence is low. A music picker learns from corrections. Emotion from faces and voices is a noisy guess, so every number below comes with its caveat.</p>
-  <p style="margin:14px 0 0"><a class="btn ghost" href="https://github.com/maielmeligyy/feelify-2" target="_blank" rel="noopener">View code on GitHub &rarr;</a></p>
-  <div class="grid2"><div class="card"><table><tr><th>Held-out accuracy</th><th></th></tr>
-  <tr><td>Face CNN (FER-2013 private test, 7 classes)</td><td>63.2%</td></tr>
-  <tr><td>Voice SVM (unseen actors, 7 classes)</td><td>55.1%</td></tr>
-  <tr><td>Fused (simulated pairing)</td><td>76.1%</td></tr>
-  <tr><td>Fused, answering only if confidence ≥ 0.6</td><td>94.1% on 49% of cases</td></tr></table>
-  <p class="note">Fusing the two beats either alone. Faces and voices come from different people, so pairs with the same label were matched at random. Chance is 1 in 7. Calibration error 0.086 before and 0.017 after temperature scaling.</p></div>
-  <div class="card"><table><tr><th>Simulated user, base model misreads them</th><th>Accuracy</th></tr>
-  <tr><td>after 0 corrections</td><td>61.4%</td></tr><tr><td>after 5 corrections</td><td>68.1%</td></tr><tr><td>after 20 corrections</td><td>69.2%</td></tr><tr><td>after 50 corrections</td><td>70.5%</td></tr></table>
-  <p class="note">Corrections shift the model toward each simulated user. Real users will differ.</p></div></div>
-</section>
-<section class="proj reveal" id="contact">
-  <div class="kicker">More</div>
-  <h2>Everything is on GitHub</h2>
-  <p class="lead">Each project is its own repository with a README, tests you can run in a minute and honest notes on what it can't do yet. More projects are on the way.</p>
-  <p><a class="btn" href="https://github.com/maielmeligyy" target="_blank" rel="noopener">github.com/maielmeligyy &rarr;</a></p>
-</section>
-</main>
-<footer><div class="in" style="max-width:1120px;margin:auto;padding:0 22px">Built with Python, PyTorch, Transformers, scikit-learn, FastAPI and vanilla JavaScript. Benchmarks are reproducible from the repositories.</div></footer>
-
-<script>
-const DATA = {"truth": {"curve": [{"layer": 0, "cv_training_topics": 0.5, "unseen_topics": 0.5}, {"layer": 1, "cv_training_topics": 0.3473684210526316, "unseen_topics": 0.46875}, {"layer": 2, "cv_training_topics": 0.29999999999999993, "unseen_topics": 0.515625}, {"layer": 3, "cv_training_topics": 0.3263157894736842, "unseen_topics": 0.5}, {"layer": 4, "cv_training_topics": 0.38421052631578945, "unseen_topics": 0.53125}, {"layer": 5, "cv_training_topics": 0.38421052631578945, "unseen_topics": 0.5625}, {"layer": 6, "cv_training_topics": 0.3473684210526316, "unseen_topics": 0.5}, {"layer": 7, "cv_training_topics": 0.3894736842105263, "unseen_topics": 0.5}, {"layer": 8, "cv_training_topics": 0.5368421052631579, "unseen_topics": 0.625}, {"layer": 9, "cv_training_topics": 0.8368421052631578, "unseen_topics": 0.75}, {"layer": 10, "cv_training_topics": 0.8157894736842106, "unseen_topics": 0.671875}, {"layer": 11, "cv_training_topics": 0.8526315789473685, "unseen_topics": 0.765625}, {"layer": 12, "cv_training_topics": 0.8473684210526315, "unseen_topics": 0.765625}, {"layer": 13, "cv_training_topics": 0.868421052631579, "unseen_topics": 0.796875}, {"layer": 14, "cv_training_topics": 0.8842105263157896, "unseen_topics": 0.859375}, {"layer": 15, "cv_training_topics": 0.8789473684210526, "unseen_topics": 0.8125}, {"layer": 16, "cv_training_topics": 0.8631578947368419, "unseen_topics": 0.8125}, {"layer": 17, "cv_training_topics": 0.8631578947368419, "unseen_topics": 0.796875}, {"layer": 18, "cv_training_topics": 0.8578947368421052, "unseen_topics": 0.78125}, {"layer": 19, "cv_training_topics": 0.8631578947368421, "unseen_topics": 0.765625}, {"layer": 20, "cv_training_topics": 0.8315789473684211, "unseen_topics": 0.78125}, {"layer": 21, "cv_training_topics": 0.8421052631578949, "unseen_topics": 0.796875}, {"layer": 22, "cv_training_topics": 0.7894736842105263, "unseen_topics": 0.78125}, {"layer": 23, "cv_training_topics": 0.7736842105263158, "unseen_topics": 0.765625}, {"layer": 24, "cv_training_topics": 0.7894736842105263, "unseen_topics": 0.6875}], "probe": {"unseen_topics_acc": 0.859375, "ci95": [0.78125, 0.9375], "cv_training_topics": 0.8842105263157896}, "self_report": {"unseen_topics_acc": 0.78125, "ci95": [0.671875, 0.875]}, "controls": {"shuffled_label_probe": 0.515625, "length_only": 0.5}}, "diplomats": {"private": {"eff": [0.795, 0.754, 0.739], "agree": [0.981, 0.943, 0.83]}, "full": {"eff": [0.997, 0.993, 0.989], "agree": [1, 1, 1]}}};
-
-// ---------- animated background network ----------
-(function(){const c=document.getElementById('bg'),x=c.getContext('2d');let w,h,pts=[];
-function size(){w=c.width=innerWidth;h=c.height=innerHeight;pts=Array.from({length:Math.round(w*h/26000)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3}))}
-function tick(){x.clearRect(0,0,w,h);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1}
-for(let i=0;i<pts.length;i++)for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<150){x.strokeStyle=`rgba(124,92,255,${(1-d/150)*.5})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
-for(const p of pts){x.fillStyle='rgba(34,211,238,.8)';x.beginPath();x.arc(p.x,p.y,1.6,0,7);x.fill()}requestAnimationFrame(tick)}
-size();addEventListener('resize',size);tick()})();
-
-// ---------- reveal on scroll ----------
-const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('on')),{threshold:.12});
-document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
-// ---------- seeded RNG ----------
-function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
-
-// ---------- Agent Diplomats: port of private_concession + Nash solution ----------
-function makeInstance(n,p,vetoRate,r){
-  const u=Array.from({length:n},()=>Array.from({length:p},()=>r()));
-  const v=Array.from({length:n},()=>new Set(Array.from({length:p},(_,i)=>i).filter(()=>r()<vetoRate)));
-  return {u,v,n,p};
-}
-function candidates(inst){const vetoed=new Set();inst.v.forEach(s=>s.forEach(i=>vetoed.add(i)));const c=[];for(let i=0;i<inst.p;i++)if(!vetoed.has(i))c.push(i);return c}
-function normalised(inst,a,cands){const top=Math.max(...cands.map(i=>inst.u[a][i]));return inst.u[a].map(x=>top>0?x/top:0)}
-function privateConcession(inst,log){
-  const cands=candidates(inst);const norm=Array.from({length:inst.n},(_,a)=>normalised(inst,a,cands));
-  let remaining=[...cands];const maxR=cands.length;const delta=1/Math.max(1,maxR);
-  for(let r=0;r<maxR&&remaining.length;r++){
-    const th=Math.max(0,1-r*delta),pr=r%inst.n;
-    const plan=remaining.reduce((b,p)=>norm[pr][p]>norm[pr][b]?p:b,remaining[0]);
-    const bits=[];let all=true;
-    for(let a=0;a<inst.n;a++){const ok=norm[a][plan]>=th;bits.push(ok);all=all&&ok}
-    log.push({r,proposer:pr,plan,bits,th});
-    if(all)return {plan,rounds:r+1,cands};
-    remaining=remaining.filter(p=>p!==plan);
-  }
-  return {plan:null,rounds:log.length,cands};
-}
-function nashSolution(inst){const c=candidates(inst);if(!c.length)return null;return c.reduce((b,p)=>{let pb=1,pp=1;for(let a=0;a<inst.n;a++){pb*=inst.u[a][b];pp*=inst.u[a][p]}return pp>pb?p:b},c[0])}
-function efficiency(inst,plan){if(plan===null)return 0;const c=candidates(inst);const best=Math.max(...c.map(p=>inst.u.reduce((s,row)=>s+row[p],0)));return inst.u.reduce((s,row)=>s+row[plan],0)/best}
-
-const $=id=>document.getElementById(id);
-function params(){return {n:+$('agents').value,p:+$('plans').value,v:+$('veto').value/100}}
-['agents','plans','veto'].forEach(id=>$(id).addEventListener('input',()=>{$('dA').textContent=$('agents').value;$('dP').textContent=$('plans').value;$('dV').textContent=$('veto').value}));
-
-function runOne(seed){const {n,p,v}=params();const r=rng(seed);const inst=makeInstance(n,p,v,r);const log=[];const out=privateConcession(inst,log);return {inst,log,out}}
-$('run').onclick=()=>{
-  const seed=$('seed').checked?20261220:Math.floor(Math.random()*1e9);
-  const {inst,log,out}=runOne(seed);
-  const eff=efficiency(inst,out.plan);
-  const nash=nashSolution(inst);const effN=efficiency(inst,nash);
-  const lines=log.map(e=>`<div class="line ${e.bits.every(Boolean)?'ok':'no'}">round ${e.r+1}: agent ${e.proposer+1} proposes plan ${e.plan} → bits [${e.bits.map(b=>b?'1':'0').join(' ')}] (threshold ${e.th.toFixed(2)})</div>`).join('');
-  $('dipOut').innerHTML=`<div class="k">Outcome</div>
-  <div class="big">${out.plan===null?'No agreement':'Plan '+out.plan+' agreed'}</div>
-  <div class="k">Welfare efficiency vs best possible</div><div class="bar"><i style="width:${(eff*100).toFixed(0)}%"></i></div>
-  <p class="note">${(eff*100).toFixed(1)}% of the best possible total value, in ${out.rounds} round(s). Full disclosure on the same instance reaches ${(effN*100).toFixed(1)}%, but every utility is revealed.</p>
-  <div class="k" style="margin-top:14px">Transcript (only accept/reject bits and proposals)</div>${lines||'<p class="note">No proposals.</p>'}`;
-};
-$('batch').onclick=()=>{
-  const {n,p,v}=params();let agree=0,eff=0,trials=500;
-  for(let t=0;t<trials;t++){const inst=makeInstance(n,p,v,rng(1000+t));const out=privateConcession(inst,[]);if(out.plan!==null){agree++;eff+=efficiency(inst,out.plan)}}
-  $('dipOut').innerHTML=`<div class="k">500 trials · ${n} agents · ${p} plans · ${(v*100).toFixed(0)}% veto</div>
-  <div class="big">${(agree/trials*100).toFixed(1)}% agreement</div>
-  <div class="k">Average welfare efficiency when agreed</div><div class="bar"><i style="width:${(agree?eff/agree*100:0).toFixed(0)}%"></i></div>
-  <p class="note">Private negotiation reveals zero utilities. Reduce veto rate or group size to see agreement rise.</p>`;
-};
-// benchmark chart from real results
-(function(){if(!window.Chart)return;const R=DATA.diplomats;const labels=['3 agents','4 agents','5 agents'];
-new Chart($('dipChart'),{type:'bar',data:{labels,datasets:[
- {label:'Private concession: welfare efficiency',data:R.private.eff,backgroundColor:'#7c5cff'},
- {label:'Full disclosure: welfare efficiency',data:R.full.eff,backgroundColor:'#22d3ee'},
- {label:'Private concession: agreement rate',data:R.private.agree,backgroundColor:'#f472b6'}]},
- options:{plugins:{legend:{labels:{color:'#97a1b5'}}},scales:{x:{ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}},y:{min:0,max:1,ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}}}}})})();
-
-// ---------- Contract Compiler: port of tenancy.json rules ----------
-function quote(){
-  const months=+$('mr').value,rent=+$('rent').value*100,notice=+$('nm').value,early=$('early').checked;
-  const lines=[];
-  if(early){lines.push({id:'4.1',text:'Early departure: rent for up to two remaining months',amt:rent*Math.min(months,2)});
-    if(notice<2)lines.push({id:'4.2',text:'Short-notice surcharge: £150 if notice is under two months',amt:15000});
-    else lines.push({id:'4.3',text:'Notice of two months or more: early departure is free',amt:0});}
-  const total=lines.reduce((s,l)=>s+l.amt,0);
-  $('cOut').innerHTML=`<div class="k">Quote</div><div class="big">£${(total/100).toFixed(2)}</div>
-  ${lines.length?lines.map(l=>`<div class="clause"><b>Clause ${l.id}</b> · ${l.text}<br>£${(l.amt/100).toFixed(2)}</div>`).join(''):'<p class="note">No clause applies. Nothing is owed under this contract.</p>'}
-  <p class="note">Each line names the clause that produced it. Check the rules on the left.</p>`;
-}
-['mr','rent','nm','early'].forEach(id=>$(id).addEventListener('input',quote));quote();
-
-// ---------- Truth Meter charts from real results ----------
-(function(){const T=DATA.truth;
-const pct=v=>(v*100).toFixed(1)+'%';
-$('pAcc').textContent=pct(T.probe.unseen_topics_acc);$('pCI').textContent=(T.probe.ci95[0]*100).toFixed(0)+'–'+(T.probe.ci95[1]*100).toFixed(0)+'%';
-$('sAcc').textContent=pct(T.self_report.unseen_topics_acc);$('sCI').textContent=(T.self_report.ci95[0]*100).toFixed(0)+'–'+(T.self_report.ci95[1]*100).toFixed(0)+'%';
-$('shAcc').textContent=pct(T.controls.shuffled_label_probe);$('lenAcc').textContent=pct(T.controls.length_only);
-if(!window.Chart)return;
-new Chart($('layerChart'),{type:'line',data:{labels:T.curve.map(c=>c.layer),datasets:[
- {label:'Training-topic CV',data:T.curve.map(c=>c.cv_training_topics),borderColor:'#7c5cff',backgroundColor:'#7c5cff',tension:.3,pointRadius:2},
- {label:'Unseen topics',data:T.curve.map(c=>c.unseen_topics),borderColor:'#22d3ee',backgroundColor:'#22d3ee',tension:.3,pointRadius:2}]},
- options:{plugins:{legend:{labels:{color:'#97a1b5'}}},scales:{x:{title:{display:true,text:'layer',color:'#97a1b5'},ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}},y:{min:0.3,max:1,ticks:{color:'#97a1b5'},grid:{color:'#1f2635'}}}}});
-new Chart($('cmpChart'),{type:'bar',data:{labels:['Probe','Model self-report','Shuffled-label control','Length-only control'],datasets:[{data:[T.probe.unseen_topics_acc,T.self_report.unseen_topics_acc,T.controls.shuffled_label_probe,T.controls.length_only],backgroundColor:['#7c5cff','#22d3ee','#5b6378','#5b6378']}]},
- options:{plugins:{legend:{display:false}},scales:{x:{ticks:{color:'#97a1b5'},grid:{display:false}},y:{min:0,max:1,ticks:{color:'#97a1b5',callback:v=>(v*100)+'%'},grid:{color:'#1f2635'}}}}});
-})();
-</script>
-
-<script>
-(function(){
-const $=id=>document.getElementById(id);
-const UNITS=[{"unit_id": "U000", "city": "Dubai Marina", "kind": "studio", "bedrooms": 0, "price_m": 1.47, "area_m2": 64}, {"unit_id": "U001", "city": "Riyadh North", "kind": "townhouse", "bedrooms": 1, "price_m": 4.61, "area_m2": 175}, {"unit_id": "U002", "city": "Riyadh North", "kind": "townhouse", "bedrooms": 2, "price_m": 4.2, "area_m2": 120}, {"unit_id": "U003", "city": "Sheikh Zayed", "kind": "villa", "bedrooms": 5, "price_m": 9.96, "area_m2": 399}, {"unit_id": "U004", "city": "North Coast", "kind": "villa", "bedrooms": 1, "price_m": 8.18, "area_m2": 308}, {"unit_id": "U005", "city": "New Cairo", "kind": "apartment", "bedrooms": 5, "price_m": 3.51, "area_m2": 148}, {"unit_id": "U006", "city": "New Cairo", "kind": "apartment", "bedrooms": 4, "price_m": 2.52, "area_m2": 93}, {"unit_id": "U007", "city": "Dubai Marina", "kind": "apartment", "bedrooms": 3, "price_m": 4.08, "area_m2": 171}, {"unit_id": "U008", "city": "New Cairo", "kind": "apartment", "bedrooms": 5, "price_m": 2.87, "area_m2": 129}, {"unit_id": "U009", "city": "Dubai Marina", "kind": "studio", "bedrooms": 0, "price_m": 1.16, "area_m2": 39}, {"unit_id": "U010", "city": "Riyadh North", "kind": "townhouse", "bedrooms": 3, "price_m": 6.27, "area_m2": 194}, {"unit_id": "U011", "city": "New Cairo", "kind": "studio", "bedrooms": 0, "price_m": 2.02, "area_m2": 70}, {"unit_id": "U012", "city": "Dubai Marina", "kind": "townhouse", "bedrooms": 4, "price_m": 5.55, "area_m2": 226}, {"unit_id": "U013", "city": "Sheikh Zayed", "kind": "townhouse", "bedrooms": 4, "price_m": 7.53, "area_m2": 267}, {"unit_id": "U014", "city": "Riyadh North", "kind": "studio", "bedrooms": 0, "price_m": 1.57, "area_m2": 60}, {"unit_id": "U015", "city": "Riyadh North", "kind": "townhouse", "bedrooms": 5, "price_m": 5.49, "area_m2": 166}, {"unit_id": "U016", "city": "North Coast", "kind": "townhouse", "bedrooms": 5, "price_m": 6.24, "area_m2": 252}, {"unit_id": "U017", "city": "North Coast", "kind": "townhouse", "bedrooms": 1, "price_m": 7.68, "area_m2": 252}, {"unit_id": "U018", "city": "Dubai Marina", "kind": "townhouse", "bedrooms": 3, "price_m": 7.5, "area_m2": 234}, {"unit_id": "U019", "city": "North Coast", "kind": "studio", "bedrooms": 0, "price_m": 1.53, "area_m2": 65}, {"unit_id": "U020", "city": "Dubai Marina", "kind": "villa", "bedrooms": 1, "price_m": 11.07, "area_m2": 416}, {"unit_id": "U021", "city": "New Cairo", "kind": "studio", "bedrooms": 0, "price_m": 1.57, "area_m2": 57}, {"unit_id": "U022", "city": "Dubai Marina", "kind": "townhouse", "bedrooms": 3, "price_m": 5.89, "area_m2": 255}, {"unit_id": "U023", "city": "North Coast", "kind": "apartment", "bedrooms": 2, "price_m": 3.75, "area_m2": 110}, {"unit_id": "U024", "city": "Dubai Marina", "kind": "villa", "bedrooms": 4, "price_m": 8.91, "area_m2": 355}, {"unit_id": "U025", "city": "North Coast", "kind": "studio", "bedrooms": 0, "price_m": 1.82, "area_m2": 61}, {"unit_id": "U026", "city": "Sheikh Zayed", "kind": "townhouse", "bedrooms": 2, "price_m": 6.59, "area_m2": 204}, {"unit_id": "U027", "city": "New Cairo", "kind": "apartment", "bedrooms": 4, "price_m": 4.06, "area_m2": 160}, {"unit_id": "U028", "city": "North Coast", "kind": "studio", "bedrooms": 0, "price_m": 1.17, "area_m2": 40}, {"unit_id": "U029", "city": "Riyadh North", "kind": "townhouse", "bedrooms": 3, "price_m": 6.66, "area_m2": 224}, {"unit_id": "U030", "city": "New Cairo", "kind": "studio", "bedrooms": 0, "price_m": 2.02, "area_m2": 89}, {"unit_id": "U031", "city": "North Coast", "kind": "apartment", "bedrooms": 3, "price_m": 4.13, "area_m2": 130}, {"unit_id": "U032", "city": "North Coast", "kind": "apartment", "bedrooms": 1, "price_m": 2.13, "area_m2": 78}, {"unit_id": "U033", "city": "New Cairo", "kind": "studio", "bedrooms": 0, "price_m": 1.96, "area_m2": 56}, {"unit_id": "U034", "city": "North Coast", "kind": "apartment", "bedrooms": 5, "price_m": 4.16, "area_m2": 128}, {"unit_id": "U035", "city": "Dubai Marina", "kind": "townhouse", "bedrooms": 1, "price_m": 7.54, "area_m2": 324}, {"unit_id": "U036", "city": "Dubai Marina", "kind": "apartment", "bedrooms": 5, "price_m": 2.41, "area_m2": 100}, {"unit_id": "U037", "city": "Riyadh North", "kind": "villa", "bedrooms": 4, "price_m": 12.43, "area_m2": 466}, {"unit_id": "U038", "city": "North Coast", "kind": "villa", "bedrooms": 2, "price_m": 11.91, "area_m2": 378}, {"unit_id": "U039", "city": "North Coast", "kind": "villa", "bedrooms": 4, "price_m": 11.48, "area_m2": 430}, {"unit_id": "U040", "city": "Riyadh North", "kind": "villa", "bedrooms": 5, "price_m": 9.32, "area_m2": 263}, {"unit_id": "U041", "city": "Sheikh Zayed", "kind": "apartment", "bedrooms": 4, "price_m": 2.59, "area_m2": 104}, {"unit_id": "U042", "city": "Dubai Marina", "kind": "apartment", "bedrooms": 4, "price_m": 3.78, "area_m2": 152}, {"unit_id": "U043", "city": "New Cairo", "kind": "apartment", "bedrooms": 2, "price_m": 4.04, "area_m2": 157}, {"unit_id": "U044", "city": "Sheikh Zayed", "kind": "apartment", "bedrooms": 4, "price_m": 2.66, "area_m2": 102}, {"unit_id": "U045", "city": "Dubai Marina", "kind": "townhouse", "bedrooms": 4, "price_m": 5.92, "area_m2": 173}, {"unit_id": "U046", "city": "North Coast", "kind": "townhouse", "bedrooms": 4, "price_m": 5.55, "area_m2": 179}, {"unit_id": "U047", "city": "New Cairo", "kind": "townhouse", "bedrooms": 2, "price_m": 7.43, "area_m2": 281}, {"unit_id": "U048", "city": "Dubai Marina", "kind": "villa", "bedrooms": 3, "price_m": 6.56, "area_m2": 227}, {"unit_id": "U049", "city": "North Coast", "kind": "townhouse", "bedrooms": 2, "price_m": 6.67, "area_m2": 299}, {"unit_id": "U050", "city": "Riyadh North", "kind": "studio", "bedrooms": 0, "price_m": 1.7, "area_m2": 74}, {"unit_id": "U051", "city": "Dubai Marina", "kind": "villa", "bedrooms": 3, "price_m": 6.48, "area_m2": 198}, {"unit_id": "U052", "city": "Riyadh North", "kind": "villa", "bedrooms": 3, "price_m": 10.83, "area_m2": 412}, {"unit_id": "U053", "city": "Riyadh North", "kind": "studio", "bedrooms": 0, "price_m": 1.07, "area_m2": 42}, {"unit_id": "U054", "city": "New Cairo", "kind": "studio", "bedrooms": 0, "price_m": 1.85, "area_m2": 56}, {"unit_id": "U055", "city": "New Cairo", "kind": "studio", "bedrooms": 0, "price_m": 1.59, "area_m2": 53}, {"unit_id": "U056", "city": "North Coast", "kind": "villa", "bedrooms": 5, "price_m": 12.15, "area_m2": 488}, {"unit_id": "U057", "city": "North Coast", "kind": "townhouse", "bedrooms": 3, "price_m": 4.1, "area_m2": 178}, {"unit_id": "U058", "city": "North Coast", "kind": "studio", "bedrooms": 0, "price_m": 1.93, "area_m2": 65}, {"unit_id": "U059", "city": "Dubai Marina", "kind": "townhouse", "bedrooms": 1, "price_m": 4.11, "area_m2": 132}];
-const CITY={"new cairo":"New Cairo","zayed":"Sheikh Zayed","sheikh zayed":"Sheikh Zayed","north coast":"North Coast","marina":"Dubai Marina","riyadh":"Riyadh North"};
-const KINDS=["apartment","villa","townhouse","studio"];
-function extractPrefs(text){const t=text.toLowerCase(),p={};let m=t.match(/(?:budget|up to|under|max(?:imum)?)\D{0,12}(\d+(?:\.\d+)?)\s*(m|million)/);if(m)p.budget_m=parseFloat(m[1]);
-for(const a in CITY){if(t.includes(a)){p.city=CITY[a];break}}for(const k of KINDS){if(t.includes(k)){p.kind=k;break}}
-m=t.match(/(\d)\s*(?:\+\s*)?(?:bed|br\b|bedroom)/);if(m)p.bedrooms=parseInt(m[1]);return p}
-function matchUnits(units,prefs,k=3){let u=units.filter(x=>!("budget_m" in prefs)||x.price_m<=prefs.budget_m);
-const rows=u.map(x=>{let s=0;const why=[];if("city" in prefs){const h=x.city===prefs.city;s+=40*h;why.push(h?"city match":"different city")}
-if("kind" in prefs){const h=x.kind===prefs.kind;s+=25*h;why.push(h?"type match":"different type")}
-if("bedrooms" in prefs){const h=x.bedrooms>=prefs.bedrooms;s+=20*h;why.push(h?"enough bedrooms":"too few bedrooms")}
-if("budget_m" in prefs){const v=15*(1-x.price_m/prefs.budget_m)+5;s+=Math.max(0,Math.min(20,v));why.push(`${x.price_m}M within ${prefs.budget_m}M`)}
-return {...x,score:Math.round(s*10)/10,why}});
-rows.sort((a,b)=>b.score-a.score);return rows.slice(0,k)}
-
-
-function reRun(){
-  const note=$('reNote').value, p=extractPrefs(note), keys=Object.keys(p);
-  if(!keys.length){ $('reOut').innerHTML='<div class="k">Extracted preferences</div><p class="note">Nothing found yet. Mention a budget, city, type or bedrooms.</p>'; return; }
-  const m=matchUnits(UNITS,p,3);
-  const draft=m.length?`Hi, I found a ${m[0].kind} in ${m[0].city} at ${m[0].price_m}M (${m[0].area_m2} m²)`+(p.budget_m?` within your ${p.budget_m}M budget`:'')+'. Would you like to arrange a viewing this week?':"I don't have a unit that fits your brief right now. If your budget or area is flexible, tell me and I'll widen the search.";
-  $('reOut').innerHTML=`<div class="k">Extracted preferences</div><div class="clause">${keys.map(k=>k+': '+p[k]).join(' · ')}</div>
-  <div class="k" style="margin-top:14px">Top matches</div>${m.length?m.map(x=>`<div class="clause"><b>${x.unit_id}</b> · ${x.kind} · ${x.city} · ${x.price_m}M · score ${x.score}<br>${x.why.join(', ')}</div>`).join(''):'<p class="note">No units within budget.</p>'}
-  <div class="k" style="margin-top:14px">Follow-up draft</div><div class="clause">${draft}</div>`;
-}
-$('reNote').addEventListener('input',reRun); reRun();
-
-// ---- DriveGuard (same code as driveguard/web/driveguard.js) ----
-// Same maths as driveguard/geometry.py. A test checks both give identical numbers.
-const RIGHT_EYE = [33, 160, 158, 133, 153, 144], LEFT_EYE = [362, 385, 387, 263, 373, 380];
-const NOSE = 1, CHIN = 152, FOREHEAD = 10, CHEEK_L = 234, CHEEK_R = 454;
-const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-function eyeAspectRatio(p) { return (d(p[1], p[5]) + d(p[2], p[4])) / (2 * d(p[0], p[3])); }
-function meanEar(lm) {
-  return (eyeAspectRatio(RIGHT_EYE.map(i => lm[i])) + eyeAspectRatio(LEFT_EYE.map(i => lm[i]))) / 2;
-}
-function headYawPitch(lm) {
-  const mx = (lm[CHEEK_L][0] + lm[CHEEK_R][0]) / 2, w = Math.abs(lm[CHEEK_R][0] - lm[CHEEK_L][0]) || 1e-6;
-  const my = (lm[FOREHEAD][1] + lm[CHIN][1]) / 2, h = Math.abs(lm[CHIN][1] - lm[FOREHEAD][1]) || 1e-6;
-  return [(lm[NOSE][0] - mx) / (w / 2), (lm[NOSE][1] - my) / (h / 2)];
-}
-// Rolling monitor over the last `seconds` of frames, using the rule thresholds from the Python baseline.
-class Monitor {
-  constructor(fps = 30, seconds = 10) { this.fps = fps; this.n = fps * seconds; this.ear = []; this.yaw = []; }
-  push(ear, yaw) { this.ear.push(ear); this.yaw.push(yaw); if (this.ear.length > this.n) { this.ear.shift(); this.yaw.shift(); } }
-  static runs(mask) { const o = []; let c = 0; for (const m of mask) { if (m) c++; else if (c) { o.push(c); c = 0; } } if (c) o.push(c); return o; }
-  status() {
-    if (this.ear.length < this.fps * 3) return { state: 'calibrating', perclos: 0, maxClosure: 0, maxAway: 0 };
-    const closed = this.ear.map(e => e < 0.18), away = this.yaw.map(y => Math.abs(y) > 0.4);
-    const cr = Monitor.runs(closed), ar = Monitor.runs(away);
-    const perclos = closed.filter(Boolean).length / closed.length;
-    const maxClosure = (cr.length ? Math.max(...cr) : 0) / this.fps, maxAway = (ar.length ? Math.max(...ar) : 0) / this.fps;
-    const state = (perclos > 0.15 || maxClosure > 0.8) ? 'drowsy' : (maxAway > 2.0 ? 'distracted' : 'alert');
-    return { state, perclos, maxClosure, maxAway };
-  }
-}
-
-
-const mon=new Monitor(30,10),cv=$('dgPlot'),g=cv.getContext('2d');let timer=null;
-function rnd(seed){let s=seed;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
-function show(){
-  const s=mon.status();$('dgBadge').textContent=s.state;
-  $('dgBadge').style.background={alert:'#10b981',drowsy:'#ef4444',distracted:'#f59e0b',calibrating:'#334155'}[s.state];
-  $('dgBadge').style.color=s.state==='alert'||s.state==='distracted'?'#05060a':'#fff';
-  $('dgNums').textContent=`Eyes closed ${(s.perclos*100).toFixed(0)}% of the last 10 s · longest closure ${s.maxClosure.toFixed(1)} s · longest look-away ${s.maxAway.toFixed(1)} s`;
-  g.clearRect(0,0,900,200);g.strokeStyle='#5b6378';g.beginPath();g.moveTo(0,200-0.18*500);g.lineTo(900,200-0.18*500);g.stroke();
-  g.strokeStyle='#22d3ee';g.beginPath();mon.ear.forEach((e,i)=>{const x=i*900/mon.n,y=200-e*500;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
-  g.strokeStyle='#f472b6';g.beginPath();mon.yaw.forEach((e,i)=>{const x=i*900/mon.n,y=100-e*80;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();
-}
-function sim(kind){
-  if(timer)clearInterval(timer);mon.ear=[];mon.yaw=[];const r=rnd(7);let bl=0,aw=0,dir=1;
-  timer=setInterval(()=>{let ear=0.30+(r()-.5)*.03,yaw=(r()-.5)*.12;
-    const rate=kind==='drowsy'?0.45:0.30,lo=kind==='drowsy'?0.3:0.1,hi=kind==='drowsy'?1.4:0.3;
-    if(bl>0)bl--;else if(r()<rate/30)bl=Math.round((lo+(hi-lo)*r())*30);
-    if(bl>0)ear=0.08+(r()-.5)*.03;
-    if(kind==='distracted'){if(aw>0)aw--;else if(r()<0.25/30){aw=Math.round((1.2+2.3*r())*30);dir=r()<.5?-1:1}if(aw>0)yaw=dir*(.5+.4*r())}
-    mon.push(ear,yaw);show()},1000/30);
-}
-document.querySelectorAll('[data-dg]').forEach(b=>b.onclick=()=>sim(b.dataset.dg));sim('alert');
-
-// ---- AutoVision: time-to-collision from apparent height ----
-function ttcRun(){
-  const T=+$('ttcTrue').value,N=+$('ttcNoise').value,fps=30,k=400;$('ttcT').textContent=T.toFixed(1);$('ttcN').textContent=N.toFixed(1);
-  const r=rnd(11),h=[];for(let f=0;f<15;f++){const g2=(r()+r()+r()-1.5)*2;h.push(k/(T-f/fps)+g2*N)}
-  const n=h.length,t=h.map((_,i)=>i/fps),mt=t.reduce((a,b)=>a+b)/n,mh=h.reduce((a,b)=>a+b)/n;
-  const slope=t.reduce((a,x,i)=>a+(x-mt)*(h[i]-mh),0)/t.reduce((a,x)=>a+(x-mt)**2,0);
-  const trueNow=T-(n-1)/fps,est=slope>1e-6?h[n-1]/slope:Infinity,lvl=est<1.5?'critical':est<3?'warning':'ok';
-  $('ttcOut').innerHTML=`<div class="k">Estimated time to collision</div><div class="big">${isFinite(est)?est.toFixed(2)+' s':'not approaching'}</div><p class="note">True value now: ${trueNow.toFixed(2)} s · risk level: <b>${lvl}</b>. Estimated from the last ${n} frames at 30 fps.</p>`;
-}
-['ttcTrue','ttcNoise'].forEach(id=>$(id).addEventListener('input',ttcRun));ttcRun();
-})();
-</script>
-</body>
-</html>
+<article class="entry" data-category="Tools" id="estate" style="--tone:#85efd0">
+<div class="illustration"><svg viewBox="0 0 188 94" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M32 48L82 12L131 48M45 39V81H120V40M63 81V57H85V81M103 29V17H115V38"/><path d="M149 71Q114 31 149 22Q184 31 149 71Z"/><circle cx="149" cy="40" r="6"/></svg></div>
+<div class="entry-text"><span class="tagline">BILINGUAL CRM</span><h3><a href="apps/real-estate-suite/index.html">AI Real Estate Suite</a></h3><p>Explore listings in English or Arabic. Inspect the match criteria and manage leads with CSV import and export.</p>
+<details><summary>Methods and limits</summary><p>Filtering uses stated property preferences and sample listings. There is no validated prediction of buyer behaviour. Keep exported contact data private.</p></details>
+<div class="actions"><a href="apps/real-estate-suite/index.html" aria-label="Open AI Real Estate Suite">Open demo</a><a href="https://github.com/maielmeligyy/real-estate-suite" aria-label="AI Real Estate Suite source on GitHub">GitHub</a></div></div></article></div>
+</section></main>
+<footer id="contact" class="wrap"><span>Mai Elmeligy · AI engineering</span><a href="https://github.com/maielmeligyy/portfolio">Portfolio source</a></footer><script src="explorer.js" defer></script></body></html>

@@ -1,0 +1,38 @@
+<!doctype html><html lang="en" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bayt | Property studio</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>
+</head><body><header><div class="wrap bar">
+<strong class="brand"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M3 28V13L17 4l14 9v15H20V16h-6v12Z"/></svg>Bayt</strong>
+<nav><button id="browse" data-key="browse"></button><button id="crm">CRM</button></nav>
+<button id="language" lang="ar">العربية</button></div></header>
+<main class="wrap">
+<section class="intro"><small data-key="studio"></small><h1 id="heading"></h1><p data-key="scope"></p></section>
+<section id="finder"><form class="card" id="criteria">
+<label><span data-key="budget"></span><input id="budget" type="number" min="1" max="999999999999" value="4500000" required></label>
+<label><span data-key="area"></span><select id="area"></select></label>
+<label><span data-key="type"></span><select id="type"></select></label>
+<label><span data-key="beds"></span><input id="beds" type="number" min="0" max="99" value="3" required></label>
+<button class="primary" data-key="find"></button>
+</form>
+<div class="row toolbar"><h2 id="count"></h2><label><input type="checkbox" id="strict"> <span data-key="strict"></span></label></div>
+<div id="cards"></div></section>
+<section id="pipeline" hidden>
+<div class="row toolbar"><input type="search" id="search" data-placeholder="search"><select id="filter"></select><button class="primary" id="new" data-key="add"></button></div>
+<div class="card"><h2 id="total"></h2><div id="contacts"></div></div>
+</section>
+<section class="card exchange"><div class="row"><h2 id="transfer"></h2>
+<div class="row"><button id="export" data-key="download"></button><button id="import" data-key="upload"></button></div></div>
+<input type="file" accept=".csv,text/csv" id="file" hidden>
+<p data-key="instructions"></p><code dir="ltr" id="fields"></code>
+<div id="message" role="status"></div></section>
+<footer data-key="footer"></footer>
+</main>
+<dialog id="modal"><form id="editor"><div class="row"><h2 id="action"></h2><button type="button" id="close" data-key="cancel"></button></div>
+<label><span data-key="name"></span><input name="name" maxlength="100" required></label>
+<label><span data-key="contact"></span><input name="contact" maxlength="100"></label>
+<label><span data-key="property"></span><select name="property_id" required></select></label>
+<label><span data-key="budget"></span><input name="budget" type="number" min="1" max="999999999999" required></label>
+<label><span data-key="stage"></span><select name="stage"></select></label>
+<label><span data-key="notes"></span><textarea name="notes" maxlength="1000"></textarea></label>
+<div id="error" role="alert"></div><div class="row"><button type="button" id="delete" data-key="remove"></button><button class="primary" data-key="save"></button></div></form></dialog>
+</body></html>

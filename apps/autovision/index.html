@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>AutoVision · Object tracking</title>
+<link rel="stylesheet" href="./style.css">
+<header><div class="row">
+<strong><svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 14V5h9m10 0h9v9m0 8v9h-9m-10 0H4v-9M2 21h12l5-7h8"/><circle cx="25" cy="14" r="3" fill="currentColor"/></svg>AutoVision</strong>
+<small class="badge">● &nbsp; Local processing</small>
+</div></header>
+<main>
+<div class="row intro"><div><small>TRAJECTORY LAB &nbsp; / &nbsp; 01</small>
+<h1>Object tracking</h1>
+<p>Detect movement, follow objects and check bounding boxes.</p></div>
+<div class="actions"><button id="demo">Reset demo</button><button class="primary" id="open">＋ Open video</button><input id="file" type="file" accept="video/*" hidden></div></div>
+<div class="grid">
+<section class="viewer">
+<div class="row pad"><b id="source">Synthetic demo</b><small>10 Hz</small></div>
+<canvas width="960" height="540" id="view" aria-label="Video with motion tracks"></canvas>
+<div class="pad">
+<input id="seek" type="range" min="0" max="119" value="0" aria-label="Seek to sample">
+<div class="row">
+<div class="actions"><button class="primary" id="play">▶ Run</button><button id="step">Step ›</button><button id="reset" aria-label="Restart analysis" title="Restart analysis">↺</button></div>
+<code id="time"></code>
+</div></div>
+<div class="pad trace"><div class="row"><small>OBJECT COUNT</small><span>Last 12 s</span></div>
+<canvas id="plot" width="900" height="78"></canvas></div>
+</section>
+<section class="inspector">
+<div class="row"><h2>Frame analysis</h2><small id="state"></small></div>
+<div id="stats"></div>
+<p id="detail"></p>
+<label for="threshold" class="row"><span id="label">Motion sensitivity</span><output id="value"></output></label>
+<input id="threshold" type="range" min="10" max="95" value="65">
+<label><input type="checkbox" id="trails" checked> Show track history</label>
+<hr>
+<h2>EfficientDet Lite0</h2>
+<p>Optional COCO object labels for local video. Fetch MediaPipe from jsDelivr and Google Storage (~25 MB). Cached on this device when available.</p>
+<div class="actions"><button id="load">Load local ML ↓</button><button id="clear">Clear cache</button></div>
+<p id="notice" role="status"></p>
+</section>
+</div>
+<section class="review">
+<div class="row"><h2>Frame evaluation</h2><div class="actions"><button id="undo">Undo label</button><button id="save">Export JSON ↓</button></div></div>
+<p>Pause and drag over every target in the frame. Save with no boxes for an empty frame. Matches ignore class and require IoU ≥ 0.50. One label per timestamp. New sources and setting changes clear labels.</p>
+<div class="actions">
+<button id="remove">Remove last box</button>
+<button id="mark" class="primary">Score frame</button></div>
+<div id="report" aria-live="polite"></div>
+</section>
+<footer>Motion needs a fixed camera and a clean first frame. Shadows, camera movement and overlap can create false tracks. IDs are temporary. Only the model and app files are cached. Export before switching clips.</footer>
+</main>
+<script type="module" src="./app.js"></script></html>

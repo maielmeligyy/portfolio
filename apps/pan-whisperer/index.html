@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071423">
+<title>Pan Whisperer</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+    <rect width="36" height="36" rx="11" fill="#5ce4ce"/>
+    <path d="M7 17Q8 25 16 25T25 17H7M25 17L30 14M12 13Q9 11 12 8M18 13Q15 11 18 8" fill="none" stroke="#072031" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>Pan Whisperer</div>
+  <small>On-device processing</small>
+</header>
+<h1>Listen to your pan.</h1>
+<p>Explore four cooking sounds. Play a simulation or teach the microphone to recognise your own pan.</p>
+<nav aria-label="Input mode"><button id="demo" aria-pressed="true">Synthetic demo</button><button id="personal" aria-pressed="false">My microphone</button></nav>
+<div class="grid">
+<section class="monitor">
+  <div class="line"><h2>Sound monitor</h2><span class="badge" id="source">Synthetic</span></div>
+  
+  <canvas id="signal" width="1100" height="320" aria-label="Audio waveform"></canvas>
+  <div id="key"><span>Amplitude</span><span>16 kHz</span></div>
+  <article>
+    <small id="method">Decision tree</small>
+    <h3 id="result" aria-live="polite">Ready</h3>
+    <div id="detail"></div>
+  </article>
+  <div id="meters"></div>
+</section>
+<aside>
+<section>
+  <div id="examples">
+    <h2>Play a sound</h2>
+    <p>Each synthetic clip loops until you stop it. The original decision tree analyses the sound as it plays.</p>
+    <div id="choices"></div>
+    <button class="primary wide" id="action">Stop playback</button>
+  </div>
+  <div id="device" hidden>
+    <h2>Personal library</h2>
+    <p>Listen live with the original tree. Record five steady seconds of the selected sound to personalise the match.</p>
+    <button id="connect" class="wide">Enable microphone</button>
+    <label for="label">Sound to record or test</label>
+    <select id="label"></select>
+    <div class="line actions">
+      <button class="primary" id="record">Enrol · 5 s</button>
+      <button id="test">Test · 5 s</button>
+    </div>
+    <progress id="progress" max="1" value="0" hidden></progress>
+    <p id="status" role="status"></p>
+    <a hidden id="download" download>Download last clip (WAV)</a>
+    <p>Enrol at least two labels to test. Aim for three takes each. Test recordings stay out of training.</p>
+    <div id="counts"></div>
+    <label><input type="checkbox" id="persist"> Remember features in this browser</label>
+    <div class="line"><button id="undo">Undo last take</button><button id="clear">Clear library</button></div>
+    <p id="storage" role="status"></p>
+  </div>
+</section>
+<section>
+  <h2>Evaluation</h2>
+  <p id="description"></p>
+  <button class="wide" id="evaluate">Run evaluation</button>
+  <div id="report" aria-live="polite"></div>
+</section>
+</aside>
+</div>
+<footer>Sound alone cannot establish heat, doneness or food safety. Audio stays in memory unless you download a clip.</footer>
+</main>
+<script src="./tree.js"></script>
+<script src="./panwhisperer.js"></script>
+<script src="./engine.js"></script>
+<script src="./device.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

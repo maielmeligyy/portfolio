@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer">
+<title>Agent Diplomats · Mai Elmeligy</title>
+<style>
+:root{color-scheme:dark;--ink:#ecf8f7;--teal:#86f0cd;--muted:#afc5cd}
+*{box-sizing:border-box}body{margin:0;background:#09151d;color:var(--ink);font:1rem/1.55 system-ui,sans-serif}main{width:min(94%,1080px);margin:0 auto;padding:4vh 2vw}header,.line{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}header{padding-bottom:1rem;border-bottom:1px solid #29434d}header span,small{font: .875rem/1.6 monospace;letter-spacing:.08em;color:var(--teal)}a{color:var(--teal);text-underline-offset:5px}h1{font-size:clamp(2rem,6vw,4rem);letter-spacing:-.06em;line-height:1.05;margin:2.5rem 0 1rem}h2{font-size:1.3rem;margin:.4rem 0}p{max-width:70ch;color:var(--muted)}.layout{display:grid;grid-template-columns:minmax(260px,2fr) minmax(0,3fr);gap:1rem;margin:2rem 0}form,article{padding:clamp(1rem,3vw,2rem);background:#10232c;border:1px solid #2a444f;border-radius:20px}article{background:linear-gradient(135deg,#102832,#0e1d26)}input,select,button{background:#07161e;border:1px solid #3b5662;border-radius:8px;padding:.7rem;color:inherit;font:inherit;display:block;width:100%;margin:.3rem 0 1rem}button{cursor:pointer;background:var(--teal);color:#052324;font-weight:700;margin-bottom:0}input[type=checkbox]{display:inline;width:auto;margin-right:.65rem}input[type=range]{accent-color:var(--teal)}strong{color:var(--teal)}output{display:block;font-size:clamp(1.8rem,4vw,3rem);color:var(--teal);letter-spacing:-.05em;font-weight:650}table{width:100%;text-align:left;border-collapse:collapse}th,td{padding:.6rem .3rem;border-bottom:1px solid #2a4550;font-size:.95rem}progress{accent-color:var(--teal);width:100%;height:1.1rem;margin:.4rem 0 .9rem}summary{cursor:pointer;color:var(--teal)}[hidden]{display:none!important}@media(max-width:720px){.layout{grid-template-columns:1fr}th,td{font-size:.875rem}}
+</style></head>
+<body><main><header><span>MAI ELMELIGY / APPLIED AI</span><a href="https://github.com/maielmeligyy/agent-diplomats">Source &amp; methods</a></header>
+<h1>Agent Diplomats</h1><p>Watch a group choose a plan. Each proposer offers their best remaining option. The acceptance threshold drops after a rejection.</p>
+<div class="layout"><form><label>Participants<input type="number" name="agents" min="2" max="8" value="3" required></label><label>Plans<input type="number" name="plans" min="2" max="60" value="30" required></label><label>Veto probability (%)<input type="number" name="veto" min="0" max="100" value="15" required></label><label>Random seed<input name="seed" type="number" min="1" max="2147483647" value="7" required></label><button>Run negotiation</button></form><article aria-live="polite" id="result"></article></div>
+<p>This seeded simulation uses scripted agents. A veto removes an option for everyone. Votes and proposals leak preferences, including the first proposer's favourite feasible option. The source includes separate CPU experiments with language models.</p></main>
+<script>
+const form=document.querySelector('form')
+const result=document.querySelector('#result')
+function rng(seed){let s=seed>>>0||1;return()=>{s^=s<<13;s>>>=0;s^=s>>>17;s^=s<<5;s>>>=0;return s/4294967296}}
+
+
+function makeInstance(n,p,vetoRate,r){
+  const u=Array.from({length:n},()=>Array.from({length:p},()=>r()));
+  const v=Array.from({length:n},()=>new Set(Array.from({length:p},(_,i)=>i).filter(()=>r()<vetoRate)));
+  return {u,v,n,p};
+}
+function candidates(inst){const vetoed=new Set();inst.v.forEach(s=>s.forEach(i=>vetoed.add(i)));const c=[];for(let i=0;i<inst.p;i++)if(!vetoed.has(i))c.push(i);return c}
+function normalised(inst,a,cands){const top=Math.max(...cands.map(i=>inst.u[a][i]));return inst.u[a].map(x=>top>0?x/top:0)}
+function privateConcession(inst,log){
+  const cands=candidates(inst);const norm=Array.from({length:inst.n},(_,a)=>normalised(inst,a,cands));
+  let remaining=[...cands];const maxR=cands.length;const delta=1/Math.max(1,maxR);
+  for(let r=0;r<maxR&&remaining.length;r++){
+    const th=Math.max(0,1-r*delta),pr=r%inst.n;
+    const plan=remaining.reduce((b,p)=>norm[pr][p]>norm[pr][b]?p:b,remaining[0]);
+    const bits=[];let all=true;
+    for(let a=0;a<inst.n;a++){const ok=norm[a][plan]>=th;bits.push(ok);all=all&&ok}
+    log.push({r,proposer:pr,plan,bits,th});
+    if(all)return {plan,rounds:r+1,cands};
+    remaining=remaining.filter(p=>p!==plan);
+  }
+  return {plan:null,rounds:log.length,cands};
+}
+function nashSolution(inst){const c=candidates(inst);if(!c.length)return null;return c.reduce((b,p)=>{let pb=1,pp=1;for(let a=0;a<inst.n;a++){pb*=inst.u[a][b];pp*=inst.u[a][p]}return pp>pb?p:b},c[0])}
+function efficiency(inst,plan){if(plan===null)return 0;const c=candidates(inst);const best=Math.max(...c.map(p=>inst.u.reduce((s,row)=>s+row[p],0)));return inst.u.reduce((s,row)=>s+row[plan],0)/best}
+
+
+function render(){
+  const fields=form.elements
+  const scenario=makeInstance(+fields.agents.value,+fields.plans.value,+fields.veto.value/100,rng(+fields.seed.value))
+  const history=[]
+  const outcome=privateConcession(scenario,history)
+  const best=nashSolution(scenario)
+  const planLabel=plan=>plan===null?'No agreement':'Plan '+(plan+1)
+  const welfare=plan=>plan===null?'—':(100*efficiency(scenario,plan)).toFixed(1)+'%'
+  result.innerHTML='<small>SCRIPTED NEGOTIATION</small><output>'+planLabel(outcome.plan)+'</output><p>'+outcome.cands.length+' feasible plans · '+history.length+' rounds · '+history.length*scenario.n+' binary votes</p>'+
+    '<h2>Share of maximum total utility</h2><div class="line">Concession <strong>'+welfare(outcome.plan)+'</strong></div><div class="line">Full disclosure ('+planLabel(best)+') <strong>'+welfare(best)+'</strong></div>'+
+    (history.length?'<h2>Votes by participant</h2><table><tr><th>Agent</th><th>Plan</th><th>Cutoff</th><th>Votes</th></tr>'+history.map(step=>'<tr><td>'+(step.proposer+1)+'</td><td>'+(step.plan+1)+'</td><td>'+Math.round(step.th*100)+'%</td><td>'+step.bits.map(vote=>vote?'Y':'N').join(' ')+'</td></tr>').join('')+'</table>':'<p>Every plan was vetoed. Reduce the veto rate and retry.</p>')
+}
+form.addEventListener('submit',event=>{event.preventDefault();render()})
+render()
+</script></body></html>
